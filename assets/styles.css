@@ -838,23 +838,6 @@ main:focus { outline: none; }
 .profile-experience h4 { margin-top: 0; }
 .profile-experience ul { margin-top: .5rem; padding-left: 1.15rem; color: var(--muted); }
 
-/* Personkort */
-.person-card .label { margin-bottom: .35rem; }
-.person-card h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
-.profile-experience .timeline { margin: .7rem 0 0; padding: 0; list-style: none; }
-.timeline li {
-  display: grid;
-  grid-template-columns: 5.6rem minmax(0, 1fr);
-  gap: .75rem;
-  padding-block: .55rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .975rem;
-  line-height: 1.45;
-}
-.timeline-year { color: var(--navy); font-weight: 650; font-variant-numeric: tabular-nums; }
-.profile-edu { margin-top: 1rem; color: var(--muted); font-size: .975rem; }
-
 /* Pris och oberoende */
 .price-note { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .price-note strong, .independence-note strong { color: var(--ink); }
