@@ -8,22 +8,25 @@
   <title>Sidan finns inte | Aftal</title>
   <link rel="icon" href="/assets/favicon.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/styles.css?v=3">
   <script>
     document.documentElement.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
   </script>
+  <script src="/assets/site.js?v=3" defer></script>
 </head>
 <body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="shell header-inner">
       <a class="wordmark" href="/" aria-label="Aftal, startsida"><img src="/assets/aftal-logo-sm.png" width="258" height="96" alt="aftal."></a>
-      <nav class="site-nav" aria-label="Huvudmeny">
-        <a href="/for-bestallare.html">För beställare</a>
-        <a href="/for-leverantorer.html">För leverantörer</a>
-        <a href="/om-oss.html">Om oss</a>
-        <a class="nav-contact" href="/kontakt.html">Kontakt</a>
+      <a class="header-contact" href="/kontakt">Kontakt</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="nav-toggle-bars" aria-hidden="true"></span>Meny</button>
+      <nav class="site-nav" id="huvudmeny" aria-label="Huvudmeny">
+        <a href="/for-bestallare">För beställare</a>
+        <a href="/for-leverantorer">För leverantörer</a>
+        <a href="/om-oss">Om oss</a>
+        <a class="nav-contact" href="/kontakt">Kontakt</a>
       </nav>
     </div>
   </header>
@@ -34,7 +37,7 @@
         <h1 class="inner-title" id="page-title">Sidan finns inte.</h1>
         <p class="inner-lede">Adressen kan vara felstavad, eller så har sidan flyttats. Börja om från startsidan eller gå direkt till det ni letar efter.</p>
         <a class="button button-primary" href="/">Till startsidan</a>
-        <a class="process-jump" href="/kontakt.html">Kontakta oss</a>
+        <a class="process-jump" href="/kontakt">Kontakta oss</a>
       </div>
     </section>
   </main>
@@ -42,7 +45,7 @@
     <div class="shell footer-inner">
       <a class="wordmark" href="/" aria-label="Aftal, startsida"><img src="/assets/aftal-logo-sm.png" width="258" height="96" alt="aftal." loading="lazy"></a>
       <p>Upphandling, anbud och juridik</p>
-      <nav aria-label="Genvägar"><a href="/om-oss.html">Om oss</a><a href="/kontakt.html">Kontakt</a></nav>
+      <nav aria-label="Genvägar"><a href="/om-oss">Om oss</a><a href="/kontakt">Kontakt</a></nav>
     </div>
   </footer>
 </body>

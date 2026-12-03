@@ -40,6 +40,31 @@
     setHeader();
   }
 
+  /* ---------- Mobilmenyn ---------- */
+
+  var navToggle = header ? header.querySelector('.nav-toggle') : null;
+  if (navToggle) {
+    var setMenu = function (open) {
+      header.classList.toggle('nav-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navToggle.addEventListener('click', function () {
+      setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    if (window.matchMedia) {
+      var wideMenu = window.matchMedia('(min-width: 42.01rem)');
+      var closeWhenWide = function () { if (wideMenu.matches) setMenu(false); };
+      if (wideMenu.addEventListener) wideMenu.addEventListener('change', closeWhenWide);
+      else if (wideMenu.addListener) wideMenu.addListener(closeWhenWide);
+    }
+  }
+
   /* ---------- Räkneverk ---------- */
 
   function formatNumber(n) {
@@ -260,11 +285,27 @@
       }
     }
 
+    var reqWrap = story.querySelector('.req-new-wrap');
+    var docBox = story.querySelector('.doc');
+    var stepList = story.querySelector('.story-steps');
+
+    /* På smala skärmar ligger dokumentet ovanför frågorna i samma kolumn.
+       När det nya kravet fälls ut trycks frågorna nedåt. Räkna bort den
+       höjden, annars hoppar läget fram och tillbaka mellan steg 3 och 4. */
+    function flowOffset() {
+      if (!reqWrap || !docBox || !stepList) return 0;
+      var d = docBox.getBoundingClientRect();
+      var s = stepList.getBoundingClientRect();
+      var sameColumn = d.right > s.left + 1 && d.left < s.right - 1;
+      return sameColumn ? reqWrap.getBoundingClientRect().height : 0;
+    }
+
     function update() {
       var line = window.innerHeight * 0.58;
+      var offset = flowOffset();
       var current = 0;
       steps.forEach(function (step) {
-        if (step.getBoundingClientRect().top < line) current = Number(step.getAttribute('data-step'));
+        if (step.getBoundingClientRect().top - offset < line) current = Number(step.getAttribute('data-step'));
       });
       setState(current);
     }
