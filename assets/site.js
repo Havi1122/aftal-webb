@@ -326,6 +326,106 @@
   }
   initStory();
 
+  /* ---------- Lämna anbud eller avstå ---------- */
+
+  /* Bladet fylls i steg för steg. Ryms det bredvid frågorna står det still och
+     följer scrollen. Annars spelas hela förloppet upp en gång när bladet syns. */
+  function initBid() {
+    var bid = document.querySelector('[data-bid]');
+    if (!bid || !motionOK) return;
+    var sheet = bid.querySelector('.bid-sheet');
+    var steps = Array.prototype.slice.call(bid.querySelectorAll('[data-bid-step]'));
+    var links = Array.prototype.slice.call(bid.querySelectorAll('[data-bid-goto]'));
+    if (!sheet || !steps.length) return;
+    bid.classList.add('is-live');
+
+    var state = -1;
+    var scrollMode = null;
+    var played = false;
+    var timers = [];
+
+    function setState(next) {
+      if (next === state) return;
+      state = next;
+      for (var i = 1; i <= 4; i++) bid.classList.toggle('s' + i, next >= i);
+      steps.forEach(function (step) { step.classList.toggle('is-active', Number(step.getAttribute('data-bid-step')) === next); });
+      links.forEach(function (link) {
+        var goto = Number(link.getAttribute('data-bid-goto'));
+        link.classList.toggle('is-active', goto === next);
+        link.classList.toggle('is-done', goto < next);
+        if (goto === next) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function fits() {
+      var besideSteps = sheet.getBoundingClientRect().left > steps[0].getBoundingClientRect().right - 1;
+      var stickyTop = parseFloat(getComputedStyle(sheet).top) || 0;
+      return besideSteps && sheet.offsetHeight + stickyTop + 12 <= window.innerHeight;
+    }
+
+    function play() {
+      if (played) return;
+      played = true;
+      [0, 1150, 2500, 3500].forEach(function (ms, i) {
+        timers.push(setTimeout(function () { if (!scrollMode) setState(i + 1); }, ms));
+      });
+    }
+
+    var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || scrollMode) return;
+        observer.unobserve(sheet);
+        play();
+      });
+    }, { threshold: 0.4 }) : null;
+
+    function update() {
+      if (!scrollMode) return;
+      /* Första steget ligger under rubriken och får börja tidigare, medan bladet är på väg in. */
+      var line = window.innerHeight * 0.58;
+      var firstLine = window.innerHeight * 0.78;
+      var current = 0;
+      steps.forEach(function (step, i) {
+        if (step.getBoundingClientRect().top < (i === 0 ? firstLine : line)) current = Number(step.getAttribute('data-bid-step'));
+      });
+      setState(current);
+    }
+
+    function setMode() {
+      var next = fits();
+      if (next === scrollMode) return;
+      scrollMode = next;
+      bid.classList.toggle('is-scroll', next);
+      if (next) {
+        timers.forEach(clearTimeout);
+        timers = [];
+        update();
+      } else if (played || !observer) {
+        setState(4);
+      } else {
+        setState(0);
+        observer.observe(sheet);
+      }
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        event.preventDefault();
+        var y = target.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.32;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', link.getAttribute('href'));
+      });
+    });
+
+    scrollSubs.push(update);
+    resizeSubs.push(setMode);
+    setMode();
+  }
+  initBid();
+
   /* ---------- Fyrstegsprocessen ---------- */
 
   function initProcess() {

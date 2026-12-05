@@ -1022,6 +1022,353 @@ main:focus { outline: none; }
   .form-actions .button { width: 100%; }
 }
 
+/* ---------- Faktaremsan under startbilden ---------- */
+
+.experience-list a { display: grid; justify-items: center; gap: .2rem; color: inherit; text-decoration: none; }
+.experience-list strong { font-weight: 560; }
+.experience-list span { color: var(--muted); font-family: var(--sans); font-size: .875rem; font-weight: 500; line-height: 1.35; }
+.experience-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.experience-list a:focus-visible { outline-offset: 6px; }
+
+/* ---------- Tjänsteregistrets två grupper ---------- */
+
+.service-group { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.service-group + .service-index { margin-top: .9rem; }
+
+/* ---------- Anbudsbedömningen: leverantörens sida ---------- */
+
+.bid { padding-block: clamp(4.5rem, 8vw, 8rem); background: var(--navy); color: var(--white); scroll-margin-top: var(--header-h); }
+.bid :focus-visible { outline-color: var(--ice); }
+.bid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(2rem, 7vw, 7.5rem);
+}
+.bid-head, .bid-steps { grid-column: 1; }
+.bid-head { grid-row: 1; }
+.bid-steps { grid-row: 2; }
+.bid-aside { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+.bid .label { color: var(--ice); }
+.bid-head .section-title { margin-block: .55rem 1.1rem; }
+.bid-intro { max-width: 30rem; color: #dfe3f1; }
+
+.bid-steps { margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
+.bid-step { padding-block: 1.6rem; border-top: 1px solid var(--navy-line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.bid-step:last-child { border-bottom: 1px solid var(--navy-line); }
+.bid .who { color: var(--ice); }
+.bid .avatar { background: var(--ice); color: var(--navy-deep); }
+.bid-step h3 {
+  margin-bottom: .6rem;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.3rem);
+  letter-spacing: -.012em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.bid-step p:not(.who) { max-width: 46ch; color: #d2d8e9; }
+.bid-step p + p { margin-top: .8rem; }
+.bid-step .bid-source { color: #b9c1d9; font-size: .875rem; }
+.bid-step a { color: var(--white); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.bid-step a:hover { color: var(--ice); text-decoration-thickness: 2px; }
+.bid-step .bid-source a { font-weight: 500; }
+
+/* Bladet som fylls i */
+.doc.bid-sheet {
+  max-width: 30rem;
+  margin: 0 0 0 auto;
+  padding: .8rem clamp(1.25rem, 2.2vw, 1.9rem) 1.4rem;
+  color: var(--ink);
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .7);
+}
+.bid-sheet .doc-bar { margin: 0 0 .75rem; padding-bottom: .7rem; }
+.bid-meta { color: var(--ink); font-family: var(--serif); font-size: 1.12rem; font-weight: 560; line-height: 1.3; }
+.bid-block { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+.bid-label { margin-bottom: .5rem; color: var(--muted); font-size: .8125rem; font-weight: 650; line-height: 1.3; }
+
+.bid-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .28rem; margin: 0; padding: 0; list-style: none; }
+.bid-grid li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: .2rem;
+  background: var(--signal);
+  box-shadow: inset 0 0 0 1.5px var(--signal);
+  color: rgba(255, 255, 255, .82);
+  font-size: .62rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+}
+.bid-grid .gap, .bid-legend .gap::before, .bid-todo .gap > :first-child::before, .bid-dot.gap { background: var(--white); color: var(--signal); }
+.bid-grid .gap::after, .bid-legend .gap::before, .bid-todo .gap > :first-child::before {
+  background-image: repeating-linear-gradient(135deg, rgba(0, 22, 254, .34) 0 1.5px, transparent 1.5px 4.5px);
+}
+.bid-grid .gap::after { position: absolute; inset: 0; border-radius: inherit; content: ""; }
+.bid-grid .ask { background: var(--navy-deep); box-shadow: inset 0 0 0 1.5px var(--navy-deep); color: var(--white); }
+
+.bid-legend { display: flex; flex-wrap: wrap; gap: .25rem .95rem; margin: .65rem 0 0; padding: 0; color: var(--muted); font-size: .8125rem; list-style: none; }
+.bid-legend li, .bid-todo li > :first-child { display: inline-flex; align-items: center; gap: .45rem; }
+.bid-legend li::before, .bid-todo li > :first-child::before {
+  flex: none;
+  width: .72rem;
+  height: .72rem;
+  border-radius: .15rem;
+  background-color: var(--signal);
+  box-shadow: inset 0 0 0 1.5px var(--signal);
+  content: "";
+}
+.bid-legend .ask::before, .bid-todo .ask > :first-child::before { background: var(--navy-deep); box-shadow: inset 0 0 0 1.5px var(--navy-deep); }
+.bid-legend strong { color: var(--ink); font-weight: 700; }
+
+.bid-track { position: relative; height: 1.7rem; margin: .1rem .85rem .35rem .85rem; }
+.bid-track::before, .bid-track::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--line);
+  content: "";
+}
+.bid-track::after { background: var(--signal); transform-origin: left; }
+.bid-dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--at) / 14 * 100%);
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin: -.775rem 0 0 -.775rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--signal);
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.bid-dot.ask { background: var(--navy-deep); box-shadow: none; color: var(--white); }
+.bid-dot.end { background: var(--signal); color: var(--white); }
+.bid-dot.now { width: .6rem; height: .6rem; margin: -.3rem 0 0 -.3rem; background: var(--signal); box-shadow: none; }
+.bid-todo { margin: 0; padding: 0; font-size: .9rem; line-height: 1.35; list-style: none; }
+.bid-todo li { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; padding-block: .3rem; }
+.bid-todo li + li { border-top: 1px dashed var(--line); }
+.bid-todo li > :first-child::before { align-self: center; }
+.bid-todo li > :last-child { flex: none; color: var(--muted); font-size: .8125rem; white-space: nowrap; }
+
+.bid-weight { display: flex; height: 2.1rem; overflow: hidden; border-radius: .3rem; background: var(--mist); font-size: .84rem; font-weight: 650; line-height: 1; }
+.bid-weight span { display: flex; align-items: center; overflow: hidden; padding-inline: .7rem; white-space: nowrap; }
+.bid-weight-q { flex: 0 0 60%; background: var(--signal); color: var(--white); }
+.bid-weight-p { flex: 1 1 0; background: var(--ice); color: var(--navy-deep); }
+
+.bid-verdict { font-family: var(--serif); font-size: clamp(1.7rem, 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -.012em; line-height: 1.12; }
+.bid-verdict span {
+  display: inline-block;
+  padding-bottom: .1em;
+  background: linear-gradient(var(--signal), var(--signal)) 0 100% / 100% .07em no-repeat;
+}
+.bid-cond { max-width: 42ch; margin-top: .4rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+
+/* Rörelsen: bladet börjar tomt och fylls i steg för steg. Utan JS visas det färdigt. */
+.bid.is-live .bid-label { transition: opacity .4s; }
+.bid.is-live:not(.s1) .bid-a .bid-label,
+.bid.is-live:not(.s2) .bid-b .bid-label,
+.bid.is-live:not(.s3) .bid-c .bid-label,
+.bid.is-live:not(.s4) .bid-d .bid-label { opacity: .5; }
+
+.bid.is-live .bid-grid li {
+  transition: background-color .3s, box-shadow .3s, color .3s, opacity .4s, transform .5s var(--ease-out);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.bid.is-live .bid-grid .gap::after { transition: opacity .3s calc(var(--i) * 28ms); }
+.bid.is-live:not(.s1) .bid-grid li { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); color: transparent; transform: scale(.78); }
+.bid.is-live:not(.s1) .bid-grid .gap::after { opacity: 0; }
+.bid.is-live .bid-legend li { transition: opacity .45s, transform .5s var(--ease-out); }
+.bid.is-live.s1 .bid-legend li { transition-delay: calc(.72s + var(--n) * .12s); }
+.bid.is-live:not(.s1) .bid-legend li { opacity: 0; transform: translateY(.3rem); }
+
+/* Steg 2: de tre markerade kraven lyfts fram och hamnar på tidslinjen */
+.bid.is-live .bid-grid .gap, .bid.is-live .bid-grid .ask { z-index: 1; }
+.bid.is-live.s2 .bid-grid li { transition-delay: 0s; }
+.bid.is-live.s2:not(.s3) .bid-grid .gap, .bid.is-live.s2:not(.s3) .bid-grid .ask { transform: scale(1.22); }
+.bid.is-live.s2:not(.s3) .bid-grid .ok { opacity: .38; }
+.bid.is-live .bid-track::after { transition: transform 1.1s var(--ease-inout); }
+.bid.is-live:not(.s2) .bid-track::after { transform: scaleX(0); }
+.bid.is-live .bid-dot { transition: transform .5s var(--ease-out), opacity .2s; transition-delay: calc(var(--at) / 14 * 1s); }
+.bid.is-live:not(.s2) .bid-dot { opacity: 0; transform: scale(0); transition-delay: 0s; }
+.bid.is-live .bid-todo li { transition: opacity .45s, transform .5s var(--ease-out); }
+.bid.is-live.s2 .bid-todo li { transition-delay: calc(.35s + var(--n) * .16s); }
+.bid.is-live:not(.s2) .bid-todo li { opacity: 0; transform: translateY(.3rem); }
+
+/* Steg 3: vikterna */
+.bid.is-live .bid-weight-q { transition: flex-basis 1s var(--ease-inout), padding .6s; }
+.bid.is-live .bid-weight-p { transition: opacity .5s .55s; }
+.bid.is-live:not(.s3) .bid-weight-q { flex-basis: 0%; padding-inline: 0; }
+.bid.is-live:not(.s3) .bid-weight-p { opacity: 0; transition-delay: 0s; }
+
+/* Steg 4: beskedet skrivs in */
+.bid.is-live .bid-verdict span { transition: clip-path .75s var(--ease-inout), background-size .6s var(--ease-out) .55s; clip-path: inset(-.1em 0 -.2em 0); }
+.bid.is-live:not(.s4) .bid-verdict span { background-size: 0% .07em; clip-path: inset(-.1em 100% -.2em 0); transition-delay: 0s; }
+.bid.is-live .bid-cond { transition: opacity .5s .7s, transform .6s var(--ease-out) .7s; }
+.bid.is-live:not(.s4) .bid-cond { opacity: 0; transform: translateY(.3rem); transition-delay: 0s; }
+
+/* Scrolläge: bladet står still medan frågorna rullar förbi */
+.bid-sheet { top: calc(var(--header-h) + 1.75rem); }
+.bid.is-scroll .bid-sheet { position: sticky; }
+.bid.is-scroll .bid-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: max(34vh, 15.5rem);
+  border: 0;
+  opacity: .34;
+  transition: opacity .5s;
+}
+.bid.is-scroll .bid-step.is-active { opacity: 1; }
+.bid.is-scroll .bid-steps { padding-bottom: 22vh; }
+
+/* Låga fönster: bladet krymper så att det ryms under sidhuvudet */
+@media (min-width: 64.01rem) and (max-height: 52rem) {
+  .bid-sheet { top: calc(var(--header-h) + .9rem); }
+  .doc.bid-sheet { max-width: 27.5rem; padding-top: .65rem; padding-bottom: 1.1rem; }
+  .bid-block { margin-top: .6rem; padding-top: .6rem; }
+  .bid-label { margin-bottom: .4rem; }
+  .bid-verdict { font-size: 1.7rem; }
+  .bid-todo li { padding-block: .22rem; }
+}
+@media (min-width: 64.01rem) and (max-height: 45rem) {
+  .bid-meta { display: none; }
+  .bid-sheet .doc-bar { margin-bottom: 0; }
+  .bid-cond { font-size: .84rem; }
+}
+
+@media (max-width: 64rem) {
+  .bid-layout { grid-template-columns: minmax(0, 1fr); }
+  .bid-head, .bid-steps, .bid-aside { grid-column: 1; grid-row: auto; }
+  .bid-head { max-width: 40rem; }
+  .bid-aside { margin-top: 1.6rem; }
+  .doc.bid-sheet { max-width: 32rem; margin-left: 0; }
+  .bid-steps { margin-top: 1.75rem; }
+}
+@media (max-width: 42rem) {
+  .doc.bid-sheet { padding-inline: 1.1rem; }
+  .bid-grid { gap: .22rem; }
+  .bid-grid li { font-size: .5rem; }
+  .bid-weight { font-size: .78rem; }
+  .bid-weight span { padding-inline: .5rem; }
+}
+
+/* ---------- Vad som står på spel ---------- */
+
+.stakes { border-bottom: 1px solid var(--line); background: var(--white); }
+.stakes-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 1.25rem clamp(1.5rem, 6vw, 6rem);
+  padding-block: clamp(2.2rem, 4.5vw, 4rem);
+}
+.stakes-fact {
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.stakes-copy p { max-width: 52ch; color: var(--muted); }
+.stakes-copy .stakes-source { margin-top: .7rem; font-size: .875rem; }
+.stakes-source a { color: inherit; text-underline-offset: .22em; }
+.stakes-source a:hover { color: var(--signal); }
+
+/* ---------- Vanliga frågor ---------- */
+
+.faq { border-top: 1px solid var(--line); background: var(--white); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); align-items: start; gap: 1rem clamp(1.5rem, 6vw, 6rem); }
+.faq-list { border-bottom: 1px solid var(--line); }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.15rem .25rem;
+  cursor: pointer;
+  list-style: none;
+  transition: color .25s;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.5rem); letter-spacing: -.01em; line-height: 1.25; }
+.faq-item summary::after {
+  flex: none;
+  width: .95rem;
+  height: .95rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  content: "";
+  transition: transform .4s var(--ease-out);
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:hover { color: var(--signal); }
+.faq-item summary:focus-visible { outline-offset: -3px; }
+.faq-answer { max-width: 62ch; padding: 0 .25rem 1.35rem; }
+.faq-answer .text-link { white-space: nowrap; }
+@supports (interpolate-size: allow-keywords) {
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content { height: 0; overflow: clip; transition: height .45s var(--ease-out), content-visibility .45s allow-discrete; }
+  .faq-item[open]::details-content { height: auto; }
+}
+
+/* ---------- Kravexempel ---------- */
+
+.krav { scroll-margin-top: var(--header-h); }
+.krav:nth-of-type(odd) { background: var(--paper); }
+.krav + .krav { border-top: 1px solid var(--line); }
+.krav .story-head .section-title { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.doc-static .req-old { color: #7c8499; }
+.doc-static .req-old .req-text { background-size: 100% .075em; }
+.doc-static .req-new-wrap { display: block; }
+.doc-static .req-new {
+  padding-top: 1.15rem;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: .06em;
+  text-underline-offset: .2em;
+}
+.krav .story-steps { margin-top: .4rem; }
+.story-more { margin-top: 1.1rem; }
+
+/* ---------- Löpande text (integritetspolicy) ---------- */
+
+.legal { max-width: 46rem; }
+.legal h2 { margin: 2.6rem 0 .7rem; font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.012em; line-height: 1.15; }
+.legal h2:first-child { margin-top: 0; }
+.legal ul { margin-top: .7rem; padding-left: 1.3rem; }
+.legal li { color: var(--muted); }
+.legal li + li { margin-top: .5rem; }
+.legal strong { color: var(--ink); }
+.legal .legal-updated { margin-top: 2.6rem; border-top: 1px solid var(--line); padding-top: 1.1rem; font-size: .9375rem; }
+
+/* ---------- Sidfotens bolagsrad och certifieringsorgan ---------- */
+
+.site-footer nav { flex-wrap: wrap; row-gap: 0; justify-content: flex-end; }
+.footer-legal { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .875rem; }
+.certification-note a { color: var(--ice); text-underline-offset: .22em; }
+
+@media (max-width: 52rem) {
+  .stakes-inner, .faq-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 42rem) {
+  .experience-list span { display: none; }
+  .site-footer nav { flex-basis: 100%; justify-content: flex-start; }
+}
+
 /* ---------- Responsivt ---------- */
 
 @media (max-width: 75rem) {
