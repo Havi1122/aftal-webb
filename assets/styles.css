@@ -1760,16 +1760,16 @@ main:focus { outline: none; }
   line-height: 1.18;
   text-wrap: balance;
 }
-.team-story-grid {
+.team-story-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem);
   margin-top: clamp(1.75rem, 3.6vw, 3rem);
   border-top: 1px solid var(--line);
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
-.team-story-part .label { margin-bottom: .6rem; }
-.team-story-part p:not(.label) { color: var(--muted); line-height: 1.6; }
+.team-story-body p { margin: 0; line-height: 1.65; }
+.inner-page .team-story-body p + p { margin-top: 0; }
 .team-story-close {
   margin-top: clamp(1.75rem, 3.6vw, 2.75rem);
   color: var(--ink);
@@ -1788,17 +1788,15 @@ main:focus { outline: none; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.team-story-part .uline { font-weight: 600; }
+.team-story-body .uline { font-weight: 600; }
 .reveal-ready .team-story [data-reveal] { transition: opacity .7s var(--ease-out), transform .8s var(--ease-out); }
 .reveal-ready .team-story [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(.9rem); }
-.reveal-ready .team-story-part:nth-child(2) { transition-delay: .1s; }
-.reveal-ready .team-story-part:nth-child(3) { transition-delay: .2s; }
-.reveal-ready .team-story-part:nth-child(4) { transition-delay: .3s; }
-.reveal-ready .team-story .uline[style*="--u: 5"] { transition-delay: .45s; }
+.reveal-ready .team-story-body p:nth-child(2) { transition-delay: .12s; }
+.reveal-ready .team-story .uline[style*="--u: 4"] { transition-delay: .45s; }
 .reveal-ready .team-story .uline { transition: background-size 1s var(--ease-inout) calc(.45s + var(--u, 0) * .12s); }
 .reveal-ready .team-story [data-reveal]:not(.is-in) .uline { background-size: 0% var(--uh); }
 /* Efter första ritningen dras linjerna om en i taget, så att något hela tiden rör sig. */
-.reveal-ready .team-story [data-reveal].is-in .uline { animation: uline-loop 10s var(--ease-inout) calc(3.5s + var(--u, 0) * 1.65s) infinite; }
+.reveal-ready .team-story [data-reveal].is-in .uline { animation: uline-loop 10s var(--ease-inout) calc(3.5s + var(--u, 0) * 2s) infinite; }
 @keyframes uline-loop {
   0%     { background-size: 100% var(--uh); background-position: 100% 100%; }
   7%     { background-size: 0% var(--uh);   background-position: 100% 100%; }
@@ -1808,8 +1806,8 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 52rem) {
-  .team-story-grid { grid-template-columns: minmax(0, 1fr); }
-  .reveal-ready .team-story-part:nth-child(n) { transition-delay: 0s; }
+  .team-story-body { grid-template-columns: minmax(0, 1fr); }
+  .reveal-ready .team-story-body p:nth-child(n) { transition-delay: 0s; }
 }
 
 /* ---------- Om oss: vision ---------- */
