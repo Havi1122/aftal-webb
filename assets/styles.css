@@ -679,11 +679,6 @@ main:focus { outline: none; }
 .certification-list strong { color: var(--ice); font-size: 1.125rem; }
 .certification-list span { color: #d2d8e9; line-height: 1.5; }
 .certification-note { margin-top: 1rem; color: #b9c1d9; font-size: .9375rem; }
-.certification-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.certification-marks li { gap: .35rem; padding-block: clamp(1.25rem, 2.4vw, 2rem); }
-.certification-marks picture { display: block; margin-bottom: clamp(.6rem, 1.4vw, 1rem); }
-.cert-mark { display: block; width: auto; max-width: 100%; height: 4.1rem; object-fit: contain; object-position: left center; }
-.certification-marks strong { font-size: 1.0625rem; }
 .site-footer { background: var(--white); }
 .footer-inner { padding-block: 2rem; }
 .footer-inner > p { color: var(--muted); }
@@ -1670,7 +1665,6 @@ main:focus { outline: none; }
   .doc-bar { margin-left: calc(-2.3rem + 1.25rem); }
   .doc-step { width: 1.9rem; height: 1.9rem; }
   .certification-list { grid-template-columns: minmax(0, 1fr); }
-  .cert-mark { height: 3.5rem; }
   .certification-list li + li { border-inline-start: 0; border-block-start: 1px solid var(--navy-line); padding-inline-start: 0; }
   .footer-inner { flex-wrap: wrap; }
   .footer-inner > p { flex: 1 0 50%; }
@@ -1695,4 +1689,55 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Certifieringar: kompakt rad med RISE-märken ---------- */
+
+.certifications:has(.certification-marks) { padding-block: clamp(1.5rem, 2.6vw, 2.25rem); }
+.certifications:has(.certification-marks) > .shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: .9rem;
+}
+.certifications:has(.certification-marks) h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  letter-spacing: -.005em;
+}
+.certification-marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  border: 0;
+}
+.certification-marks li,
+.certification-marks li + li { display: grid; justify-items: start; gap: .45rem; padding: 0; border: 0; }
+.cert-mark { display: block; width: auto; max-width: 100%; height: 2.6rem; }
+.certification-marks strong {
+  color: #b9c1d9;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.certifications:has(.certification-marks) .certification-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: .9rem;
+  border-top: 1px solid var(--navy-line);
+  font-size: .8125rem;
+}
+
+@media (max-width: 52rem) {
+  .certifications:has(.certification-marks) > .shell { grid-template-columns: minmax(0, 1fr); }
+  .certification-marks { justify-content: flex-start; }
+}
+@media (max-width: 42rem) {
+  .certification-marks { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .certification-marks li,
+  .certification-marks li + li { grid-template-columns: 8.25rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0; border: 0; }
+  .cert-mark { height: auto; width: 100%; }
 }
