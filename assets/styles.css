@@ -1877,3 +1877,50 @@ main:focus { outline: none; }
 .about-copy > p.about-offer { border-top: 1px solid var(--line); padding-top: 1.3rem; }
 .about-offer strong { color: var(--ink); font-weight: 600; }
 .about-offer .text-link { white-space: nowrap; }
+
+/* ---------- Startsidan: bock och understrykning på Betala när ni vinner ---------- */
+
+.offer-tick { display: inline-block; width: 1.4em; height: 1.4em; margin-right: .5rem; vertical-align: -.36em; }
+.offer-tick svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.offer-tick-ring {
+  fill: var(--ice-soft);
+  stroke: var(--signal);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.offer-tick-mark {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.about-offer .uline { font-weight: 600; }
+
+/* Övergångarna sitter bara på det synliga läget, så att inget dras tillbaka synligt när sidan laddas. */
+.reveal-ready .about-offer[data-reveal].is-in .offer-tick-ring { transition: transform .6s var(--ease-out), opacity .45s var(--ease-out); }
+.reveal-ready .about-offer[data-reveal].is-in .offer-tick-mark { transition: stroke-dashoffset .6s var(--ease-inout) .3s; }
+.reveal-ready .about-offer[data-reveal].is-in .uline { transition: background-size 1s var(--ease-inout) .65s; }
+.reveal-ready .about-offer[data-reveal]:not(.is-in) .offer-tick-ring { opacity: 0; transform: scale(.4); }
+.reveal-ready .about-offer[data-reveal]:not(.is-in) .offer-tick-mark { stroke-dashoffset: 1; }
+.reveal-ready .about-offer[data-reveal]:not(.is-in) .uline { background-size: 0% var(--uh); }
+
+/* Därefter: linjen och bocken dras om tillsammans, och cirkeln pulserar när bocken är på plats. */
+.reveal-ready .about-offer[data-reveal].is-in .uline { animation: uline-loop 8s var(--ease-inout) 3.5s infinite; }
+.reveal-ready .about-offer[data-reveal].is-in .offer-tick-mark { animation: tick-loop 8s var(--ease-inout) 3.5s infinite; }
+.reveal-ready .about-offer[data-reveal].is-in .offer-tick-ring { animation: tick-ring 8s var(--ease-out) 3.5s infinite; }
+@keyframes tick-loop {
+  0%   { stroke-dashoffset: 0; }
+  6%   { stroke-dashoffset: -1; }
+  6.01% { stroke-dashoffset: 1; }
+  15%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes tick-ring {
+  0%, 14% { transform: scale(1); }
+  19%     { transform: scale(1.16); }
+  25%, 100% { transform: scale(1); }
+}
