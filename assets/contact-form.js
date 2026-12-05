@@ -149,15 +149,24 @@
       return;
     }
 
-    var data = new FormData(form);
-    data.delete('_next');
-    data.set('_subject', 'Ny förfrågan via aftal.se: ' + (data.get('Roll') || '') + ', ' + (data.get('Organisation') || ''));
+    var payload = {};
+    new FormData(form).forEach(function (value, key) {
+      if (key !== '_next' && key !== '_honey') payload[key] = value;
+    });
+    payload._subject = 'Ny förfrågan via aftal.se: ' + (payload.Roll || '') + ', ' + (payload.Organisation || '');
 
     setBusy(true);
-    fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
-          if (!res.ok || String(body.success) !== 'true') throw new Error(body.message || 'Fel vid sändning');
+          if (!res.ok || String(body.success) !== 'true') {
+            if (window.console) console.warn('Kontaktformulär: FormSubmit svarade', res.status, body);
+            throw new Error(body.message || 'Fel vid sändning');
+          }
           return body;
         });
       })
