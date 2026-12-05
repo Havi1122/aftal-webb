@@ -1872,23 +1872,8 @@ main:focus { outline: none; }
   .experience-list .keep-span span { display: block; }
 }
 
-/* ---------- Startsidan: belägg i stället för miljardsiffran ---------- */
+/* ---------- Startsidan: erbjudandet under om-texten ---------- */
 
-.about-copy .stat-words { font-size: clamp(2.1rem, 3.5vw, 3.4rem); line-height: 1.05; }
-.about-copy .stat:has(+ .proof-list) { margin-bottom: 1.2rem; }
-.proof-list { max-width: 48ch; margin: 0 0 1.8rem; padding: 0; list-style: none; }
-.proof-list li { position: relative; padding-left: 1.65rem; color: var(--muted); line-height: 1.5; }
-.proof-list li + li { margin-top: .8rem; }
-.proof-list li::before {
-  content: "";
-  position: absolute;
-  left: .1rem;
-  top: .45em;
-  width: .8rem;
-  height: .42rem;
-  border-left: 2px solid var(--signal);
-  border-bottom: 2px solid var(--signal);
-  transform: rotate(-45deg);
-}
-.proof-list strong { color: var(--ink); font-weight: 600; }
-.proof-list .text-link { white-space: nowrap; }
+.about-copy > p.about-offer { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.about-offer strong { color: var(--ink); font-weight: 600; }
+.about-offer .text-link { white-space: nowrap; }
