@@ -1762,8 +1762,8 @@ main:focus { outline: none; }
 }
 .team-story-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3.4vw, 3.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem);
   margin-top: clamp(1.75rem, 3.6vw, 3rem);
   border-top: 1px solid var(--line);
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
@@ -1782,7 +1782,8 @@ main:focus { outline: none; }
   background-image: linear-gradient(var(--signal), var(--signal));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 100% max(2px, .085em);
+  --uh: max(2px, .085em);
+  background-size: 100% var(--uh);
   padding-bottom: .06em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -1792,13 +1793,20 @@ main:focus { outline: none; }
 .reveal-ready .team-story [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(.9rem); }
 .reveal-ready .team-story-part:nth-child(2) { transition-delay: .1s; }
 .reveal-ready .team-story-part:nth-child(3) { transition-delay: .2s; }
-.reveal-ready .team-story .uline { transition: background-size 1s var(--ease-inout) .45s; }
-.reveal-ready .team-story-part:nth-child(2) .uline { transition-delay: .6s; }
-.reveal-ready .team-story-part:nth-child(3) .uline { transition-delay: .75s; }
-.reveal-ready .team-story [data-reveal]:not(.is-in) .uline { background-size: 0% max(2px, .085em); }
+.reveal-ready .team-story-part:nth-child(4) { transition-delay: .3s; }
+.reveal-ready .team-story .uline { transition: background-size 1s var(--ease-inout) calc(.45s + var(--u, 0) * .12s); }
+.reveal-ready .team-story [data-reveal]:not(.is-in) .uline { background-size: 0% var(--uh); }
+/* Efter första ritningen dras linjerna om en i taget, så att något hela tiden rör sig. */
+.reveal-ready .team-story [data-reveal].is-in .uline { animation: uline-loop 10s var(--ease-inout) calc(3.5s + var(--u, 0) * 2s) infinite; }
+@keyframes uline-loop {
+  0%     { background-size: 100% var(--uh); background-position: 100% 100%; }
+  7%     { background-size: 0% var(--uh);   background-position: 100% 100%; }
+  7.01%  { background-size: 0% var(--uh);   background-position: 0 100%; }
+  15%    { background-size: 100% var(--uh); background-position: 0 100%; }
+  100%   { background-size: 100% var(--uh); background-position: 0 100%; }
+}
 
 @media (max-width: 52rem) {
   .team-story-grid { grid-template-columns: minmax(0, 1fr); }
   .reveal-ready .team-story-part:nth-child(n) { transition-delay: 0s; }
-  .reveal-ready .team-story-part:nth-child(n) .uline { transition-delay: .45s; }
 }
