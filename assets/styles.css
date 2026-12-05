@@ -1769,7 +1769,8 @@ main:focus { outline: none; }
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 .team-story-body p { margin: 0; line-height: 1.65; }
-.team-story-body .team-story-wide { grid-column: 1 / -1; max-width: 72ch; }
+.team-story-body { row-gap: 1rem; }
+.team-story-body > p:first-child { grid-row: span 2; }
 .inner-page .team-story-body p + p { margin-top: 0; }
 .team-story-close {
   margin-top: clamp(1.75rem, 3.6vw, 2.75rem);
@@ -1809,7 +1810,101 @@ main:focus { outline: none; }
 
 @media (max-width: 52rem) {
   .team-story-body { grid-template-columns: minmax(0, 1fr); }
+  .team-story-body > p:first-child { grid-row: auto; }
   .reveal-ready .team-story-body p:nth-child(n) { transition-delay: 0s; }
+}
+
+/* ---------- Om oss: ingressen och processlinjen ---------- */
+
+.team-story-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.team-process-intro { font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+.team-process-rail { --dot: 2.25rem; --pad: .4rem; position: relative; margin-top: 1rem; }
+/* Linjen mellan stegen */
+.team-process-rail::before {
+  position: absolute;
+  top: calc(var(--pad) + var(--dot) / 2);
+  bottom: calc(var(--pad) + var(--dot) / 2);
+  left: calc(var(--dot) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ice);
+  transform-origin: top;
+  content: "";
+}
+/* Pulsen som då och då vandrar genom stegen. Den ligger under cirklarna. */
+.team-process-rail::after {
+  position: absolute;
+  top: calc(var(--pad) + var(--dot) / 2);
+  left: calc(var(--dot) / 2);
+  width: .6rem;
+  height: .6rem;
+  margin: -.3rem 0 0 -.3rem;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 .3rem var(--mark);
+  opacity: 0;
+  content: "";
+}
+.team-process-steps { position: relative; margin: 0; padding: 0; list-style: none; }
+.team-process-steps li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: var(--pad);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.team-process-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border: 1.5px solid var(--signal);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--signal);
+  font-size: .8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rörelse: linjen dras ner, stegen tänds ett i taget och sedan går en puls genom dem var åttonde sekund. */
+.reveal-ready .team-process:not(.is-in) .team-process-rail::before { transform: scaleY(0); }
+.reveal-ready .team-process:not(.is-in) .team-process-dot { opacity: 0; transform: scale(.5); }
+.reveal-ready .team-process:not(.is-in) .team-process-name { opacity: 0; transform: translateX(-.4rem); }
+.team-process-name { display: inline-block; }
+.reveal-ready .team-process.is-in .team-process-rail::before { transition: transform 1.3s var(--ease-inout) .35s; }
+.reveal-ready .team-process.is-in .team-process-dot {
+  transition: opacity .3s calc(.35s + var(--i) * .26s), transform .5s cubic-bezier(.34, 1.56, .64, 1) calc(.35s + var(--i) * .26s);
+  animation: rail-node 8s var(--ease-out) calc(3.2s + var(--i) * .55s) infinite;
+}
+.reveal-ready .team-process.is-in .team-process-name { transition: opacity .45s calc(.45s + var(--i) * .26s), transform .55s var(--ease-out) calc(.45s + var(--i) * .26s); }
+.reveal-ready .team-process.is-in .team-process-rail::after { animation: rail-pulse 8s linear 3.2s infinite; }
+@keyframes rail-pulse {
+  0%    { top: calc(var(--pad) + var(--dot) / 2); opacity: 0; }
+  2%    { opacity: 1; }
+  27.5% { top: calc(100% - var(--pad) - var(--dot) / 2); opacity: 1; }
+  31%   { top: calc(100% - var(--pad) - var(--dot) / 2); opacity: 0; }
+  100%  { top: calc(100% - var(--pad) - var(--dot) / 2); opacity: 0; }
+}
+@keyframes rail-node {
+  0%       { background: var(--signal); color: var(--white); transform: scale(1.12); }
+  7%, 100% { background: var(--white); color: var(--signal); transform: scale(1); }
+}
+
+@media (max-width: 52rem) {
+  .team-story-top { grid-template-columns: minmax(0, 1fr); }
+  .team-process { max-width: 22rem; }
 }
 
 /* ---------- Om oss: vision ---------- */

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=20">
+  <link rel="stylesheet" href="/assets/styles.css?v=21">
   <script>
     document.documentElement.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
@@ -59,11 +59,25 @@
       <div class="shell">
         <h2 class="section-title" id="team-title">Teamet</h2>
         <div class="team-story">
-          <p class="team-story-lead" data-reveal>Aftal samlar gedigen erfarenhet av offentlig upphandling, affärsutveckling, juridik och strategiskt anbudsarbete. Vår kompetens omfattar <span class="uline" style="--u: 0">hela upphandlingsprocessen</span>, från kravställning och utvärdering till förhandling, avtal och uppföljning.</p>
+          <div class="team-story-top">
+            <p class="team-story-lead" data-reveal>Aftal samlar gedigen erfarenhet av offentlig upphandling, affärsutveckling, juridik och strategiskt anbudsarbete.</p>
+            <div class="team-process" data-reveal>
+              <p class="team-process-intro">Vår kompetens omfattar hela upphandlingsprocessen</p>
+              <div class="team-process-rail">
+                <ol class="team-process-steps">
+                  <li style="--i: 0"><span class="team-process-dot" aria-hidden="true">1</span><span class="team-process-name">Kravställning</span></li>
+                  <li style="--i: 1"><span class="team-process-dot" aria-hidden="true">2</span><span class="team-process-name">Utvärdering</span></li>
+                  <li style="--i: 2"><span class="team-process-dot" aria-hidden="true">3</span><span class="team-process-name">Förhandling</span></li>
+                  <li style="--i: 3"><span class="team-process-dot" aria-hidden="true">4</span><span class="team-process-name">Avtal</span></li>
+                  <li style="--i: 4"><span class="team-process-dot" aria-hidden="true">5</span><span class="team-process-name">Uppföljning</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
           <div class="team-story-body">
-            <p data-reveal>Med bakgrund från bland annat <span class="uline" style="--u: 1">Kammarkollegiet, Försvarets materielverk (FMV)</span>, regional offentlig förvaltning och ledande befattningar inom näringslivet har vi en djup förståelse för både upphandlande organisationers krav och leverantörernas affärsmässiga förutsättningar.</p>
-            <p data-reveal>Teamet har även omfattande juridisk kompetens inom avtalsrätt, LOU och upphandlingsrelaterade tvister, inklusive erfarenhet av <span class="uline" style="--u: 2">framgångsrik processföring i Högsta domstolen</span>.</p>
-            <p class="team-story-wide" data-reveal>Det ger oss ett värdefullt perspektiv från <span class="uline" style="--u: 3">båda sidor av upphandlingsbordet</span>. Vi förstår hur upphandlingar utformas, hur anbud utvärderas och vad som krävs för att skapa konkurrenskraftiga och välgrundade anbud.</p>
+            <p data-reveal>Med bakgrund från bland annat Kammarkollegiet, Försvarets materielverk (FMV), regional offentlig förvaltning och ledande befattningar inom näringslivet har vi en djup förståelse för både upphandlande organisationers krav och leverantörernas affärsmässiga förutsättningar.</p>
+            <p data-reveal>Teamet har även omfattande juridisk kompetens inom avtalsrätt, LOU och upphandlingsrelaterade tvister, inklusive erfarenhet av framgångsrik processföring i Högsta domstolen.</p>
+            <p data-reveal>Det ger oss ett värdefullt perspektiv från båda sidor av upphandlingsbordet. Vi förstår hur upphandlingar utformas, hur anbud utvärderas och vad som krävs för att skapa konkurrenskraftiga och välgrundade anbud.</p>
           </div>
           <div class="team-story-vision">
             <div class="vision-intro" data-reveal>
@@ -76,7 +90,7 @@
             <div class="vision-value" data-reveal>
               <div class="vision-copy">
                 <p class="team-story-close vision-sub"><span class="uline" style="--u: 0">Värdet först</span>, betalningen sen.</p>
-                <p class="team-story-vision-note">Ett anbud kostar tid och pengar att ta fram, och den risken ska inte stoppa ett bra företag. Därför bygger vår prismodell för anbud på att vi får betalt när ni vinner. Har vi hjälpt er tidigare och liknar upphandlingen det uppdraget, betalar ni ingenting om anbudet inte går hem.</p>
+                <p class="team-story-vision-note">Ett anbud kostar tid och pengar att ta fram, och den risken ska inte stoppa ett bra företag. Därför tar vi bara betalt när ni vinner. Går anbudet inte hem kostar det er ingenting, inte en krona.</p>
                 <p class="team-story-vision-note">När ni vinner får ni avtalet och vi vårt arvode. Den som upphandlar får dessutom ett genomarbetat anbud att utvärdera. Alla tjänar på det.</p>
                 <a class="text-link" href="/for-leverantorer#betala-nar-ni-vinner">Så fungerar det</a>
               </div>
@@ -121,7 +135,7 @@
         </figure>
         <div class="about-copy">
           <h2 class="section-title" id="together-title">Så arbetar vi tillsammans</h2>
-          <p>Vi börjar med att förstå uppdraget och stämma av jäv. Därefter kommer vi överens om vad som ska göras, vilken kompetens som behövs och vad ni ska få tillbaka. Beställare får ett fast pris innan vi sätter igång. Företag som lämnar anbud och kommer tillbaka med en liknande upphandling <a class="text-link" href="/for-leverantorer#betala-nar-ni-vinner">betalar bara om de vinner</a>.</p>
+          <p>Vi börjar med att förstå uppdraget och stämma av jäv. Därefter kommer vi överens om vad som ska göras, vilken kompetens som behövs och vad ni ska få tillbaka. Beställare får ett fast pris innan vi sätter igång. Företag som lämnar anbud <a class="text-link" href="/for-leverantorer#betala-nar-ni-vinner">betalar bara om de vinner</a>.</p>
           <a class="text-link" href="/#ett-krav">Se hur vi bedömer ett krav</a>
         </div>
       </div>
