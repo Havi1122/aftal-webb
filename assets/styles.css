@@ -835,6 +835,7 @@ main:focus { outline: none; }
 .profile-experience .stat { margin-bottom: 1.2rem; border-top: 0; padding-top: 0; }
 .profile-experience .stat-num { font-size: clamp(2.2rem, 3.4vw, 3.4rem); }
 .profile-experience .stat-unit { display: block; margin-top: .15rem; font-size: 1.35rem; line-height: 1.2; }
+.profile-experience .stat-words { font-size: clamp(1.75rem, 2.5vw, 2.4rem); line-height: 1.08; }
 .profile-experience h4 { margin-top: 0; }
 .profile-experience ul { margin-top: .5rem; padding-left: 1.15rem; color: var(--muted); }
 
