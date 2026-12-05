@@ -1822,6 +1822,206 @@ main:focus { outline: none; }
 .team-story-vision .team-story-close { max-width: 44ch; margin-top: .45rem; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.25; }
 .team-story-vision-note { max-width: 72ch; margin-top: .9rem; color: var(--muted); line-height: 1.6; }
 
+/* ---------- Om oss: visionen och vinsten som delas ---------- */
+
+.team-story-vision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+}
+.vision-copy .text-link { display: inline-block; margin-top: 1.1rem; }
+
+.win {
+  margin: 0;
+  border-radius: .55rem;
+  background: var(--mist);
+  padding: clamp(1rem, 2.6vw, 1.9rem);
+}
+.win-card {
+  border-radius: .35rem;
+  background: var(--white);
+  box-shadow: 0 1px 0 rgba(24, 32, 56, .06), 0 24px 48px -30px rgba(24, 32, 56, .45);
+  padding: .8rem clamp(1rem, 2vw, 1.5rem) 1.2rem;
+  color: var(--ink);
+}
+.win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .7rem;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.win-status { display: grid; justify-items: end; align-items: center; }
+.win-status > span { grid-area: 1 / 1; }
+.win-wait { opacity: 0; }
+.win-won {
+  border-radius: 999px;
+  background: var(--signal);
+  padding: .2rem .65rem;
+  color: var(--white);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.win-meta { margin-top: .75rem; font-family: var(--serif); font-size: 1.08rem; font-weight: 560; line-height: 1.3; }
+
+.win-rank { margin: .7rem 0 0; padding: 0; list-style: none; }
+.win-rank li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) 1.5rem 1.15rem;
+  align-items: center;
+  gap: .65rem;
+  padding-block: .45rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.3;
+}
+.win-rank li.is-ours { color: var(--ink); font-weight: 700; }
+.win-rank li.is-ours::before {
+  position: absolute;
+  inset: 0 -.6rem;
+  z-index: -1;
+  border-radius: .35rem;
+  background: var(--ice-soft);
+  content: "";
+}
+.win-track { position: relative; height: .42rem; overflow: hidden; border-radius: 999px; background: var(--mist); }
+.win-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--ice); transform: scaleX(var(--s)); transform-origin: left; }
+.is-ours .win-fill { background: var(--signal); }
+.win-pts { font-variant-numeric: tabular-nums; text-align: right; }
+.win-badge { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--signal); }
+.win-badge svg { width: .8rem; height: .8rem; fill: none; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Mynten: varje mynt är en ellips med kanten som skugga, staplade på varandra. */
+.win-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .8rem;
+  border-top: 1px solid var(--line);
+}
+.win-coins {
+  position: relative;
+  height: 5.4rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.3rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.3rem);
+}
+.win-coins i {
+  position: absolute;
+  bottom: calc(.5rem + var(--n) * .36rem);
+  left: 50%;
+  width: 3.2rem;
+  height: 1rem;
+  margin-left: -1.6rem;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: inset 0 0 0 .16rem rgba(255, 255, 255, .22), 0 .36rem 0 #000fb3;
+}
+.win-who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin-top: .3rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.win-tick { flex: none; width: 1.15rem; height: 1.15rem; }
+.win-tick svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.win-tick circle { fill: var(--ice-soft); stroke: var(--signal); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
+.win-tick path { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.win-verdict {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: .85rem;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.2;
+  text-align: center;
+}
+.win-verdict span {
+  --uh: max(2px, .07em);
+  background-image: linear-gradient(var(--signal), var(--signal));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% var(--uh);
+  padding-bottom: .06em;
+  clip-path: inset(-.2em -.05em -.3em 0);
+}
+
+/* Allt ovan är slutläget, som visas utan JavaScript eller med reducerad rörelse.
+   Annars börjar figuren tom och spelas upp en gång när den syns: poängen fylls i,
+   ert anbud vinner, mynten trillar ner i två högar och beskedet skrivs in.
+   Övergångarna sitter bara på det spelade läget, så att inget dras tillbaka synligt vid laddning. */
+.win.is-live:not(.is-on) .win-fill { transform: scaleX(0); }
+.win.is-live:not(.is-on) .win-pts { opacity: 0; }
+.win.is-live:not(.is-on) .win-rank li.is-ours { color: var(--muted); }
+.win.is-live:not(.is-on) .win-rank li.is-ours::before { opacity: 0; transform: scale(.97); }
+.win.is-live:not(.is-on) .win-badge { transform: scale(0); }
+.win.is-live:not(.is-on) .win-wait { opacity: 1; }
+.win.is-live:not(.is-on) .win-won { opacity: 0; transform: scale(.85); }
+.win.is-live:not(.is-on) .win-coins i { transform: translateY(-6rem); }
+.win.is-live:not(.is-on) .win-who { opacity: 0; transform: translateY(.35rem); }
+.win.is-live:not(.is-on) .win-tick circle { opacity: 0; transform: scale(.4); }
+.win.is-live:not(.is-on) .win-tick path { stroke-dashoffset: 1; }
+.win.is-live:not(.is-on) .win-verdict span { clip-path: inset(-.2em 100% -.3em 0); background-size: 0% var(--uh); }
+
+.win.is-on .win-fill { transition: transform 1.1s var(--ease-inout) calc(.6s + var(--r) * .12s); }
+.win.is-on .win-pts { transition: opacity .4s calc(1.45s + var(--r) * .1s); }
+.win.is-on .win-rank li.is-ours { transition: color .4s 2s; }
+.win.is-on .win-rank li.is-ours::before { transition: opacity .45s 2s, transform .6s var(--ease-out) 2s; }
+.win.is-on .win-badge { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) 2.1s; }
+.win.is-on .win-wait { transition: opacity .25s 1.95s; }
+.win.is-on .win-won { transition: opacity .3s 2.1s, transform .5s cubic-bezier(.34, 1.56, .64, 1) 2.1s; }
+.win.is-on .win-coins i { animation: coin-drop .62s calc(2.6s + var(--t) * .16s) both; }
+.win.is-on .win-who { transition: opacity .45s calc(2.45s + var(--k) * .1s), transform .55s var(--ease-out) calc(2.45s + var(--k) * .1s); }
+.win.is-on .win-tick circle { transition: opacity .35s calc(4.75s + var(--k) * .12s), transform .55s var(--ease-out) calc(4.75s + var(--k) * .12s); }
+.win.is-on .win-tick path { transition: stroke-dashoffset .5s var(--ease-inout) calc(4.95s + var(--k) * .12s); }
+/* Beskedet skrivs in, och sedan dras linjen om då och då som i resten av texten. */
+.win.is-on .win-verdict span {
+  transition: clip-path .75s var(--ease-inout) 5.25s, background-size .6s var(--ease-out) 5.85s;
+  animation: uline-loop 10s var(--ease-inout) 9.5s infinite;
+}
+@keyframes coin-drop {
+  0%   { transform: translateY(-6rem); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
+  70%  { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  84%  { transform: translateY(-.32rem); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 52rem) {
+  .team-story-vision { grid-template-columns: minmax(0, 1fr); }
+  .win { max-width: 30rem; }
+}
+@media (max-width: 26rem) {
+  .win { padding: .6rem; }
+  .win-card { padding-inline: .9rem; }
+  .win-rank li { grid-template-columns: 4.7rem minmax(0, 1fr) 1.4rem 1.1rem; gap: .5rem; }
+  .win-split { gap: .4rem; }
+  .win-who { gap: .35rem; font-size: .8125rem; white-space: nowrap; }
+  .win-tick { width: 1rem; height: 1rem; }
+}
+@media (max-width: 22.5rem) {
+  .win-bar { gap: .5rem; font-size: .75rem; }
+  .win-won { padding-inline: .5rem; font-size: .6875rem; }
+  .win-who { flex-direction: column; gap: .25rem; white-space: normal; text-align: center; }
+}
+
 /* ---------- Betala när ni vinner ---------- */
 
 .offer-box {

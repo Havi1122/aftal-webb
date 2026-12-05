@@ -488,6 +488,22 @@
   }
   initProcess();
 
+  /* ---------- Om oss: vinsten som delas ---------- */
+
+  /* Figuren spelas upp en gång när den syns ordentligt. Utan rörelse står slutläget kvar. */
+  var win = document.querySelector('[data-win]');
+  if (win && motionOK && 'IntersectionObserver' in window) {
+    win.classList.add('is-live');
+    var winObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        winObserver.unobserve(win);
+        win.classList.add('is-on');
+      });
+    }, { threshold: 0.4 });
+    winObserver.observe(win);
+  }
+
   /* ---------- Bilder och linjer som tecknas fram ---------- */
 
   if (motionOK && 'IntersectionObserver' in window) {
