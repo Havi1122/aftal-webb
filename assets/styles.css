@@ -1030,10 +1030,174 @@ main:focus { outline: none; }
 .experience-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .experience-list a:focus-visible { outline-offset: 6px; }
 
-/* ---------- Tjänsteregistrets två grupper ---------- */
+/* ---------- Tjänsterna i en delad ruta ---------- */
 
-.service-group { margin-top: clamp(2rem, 4vw, 3.25rem); }
-.service-group + .service-index { margin-top: .9rem; }
+.duo {
+  --a: 54%;
+  --b: 46%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--white);
+}
+/* Den mörka halvan och den blå kanten ligger som två snedskurna lager bakom innehållet. */
+.duo::before, .duo::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  transition: clip-path .75s var(--ease-out);
+}
+.duo::before { background: var(--navy); clip-path: polygon(var(--a) 0, 100% 0, 100% 100%, var(--b) 100%); }
+.duo::after {
+  background: linear-gradient(180deg, #2a44e0, var(--signal));
+  clip-path: polygon(calc(var(--a) - 1.4%) 0, var(--a) 0, var(--b) 100%, calc(var(--b) - 1.4%) 100%);
+}
+.duo:has(.duo-buyer:hover, .duo-buyer:focus-within) { --a: 57.5%; --b: 49.5%; }
+.duo:has(.duo-supplier:hover, .duo-supplier:focus-within) { --a: 50.5%; --b: 42.5%; }
+
+.duo-side {
+  --pad: clamp(1.5rem, 3.2vw, 3rem);
+  --foot: clamp(1.6rem, 2.6vw, 2.4rem);
+  position: relative;
+  padding: clamp(1.8rem, 3vw, 2.75rem) var(--pr) calc(var(--foot) + 5.6rem) var(--pl);
+}
+.duo-buyer { --pl: var(--pad); --pr: 20%; }
+.duo-supplier { --pl: 22%; --pr: var(--pad); color: var(--white); }
+.duo-supplier :focus-visible { outline-color: var(--ice); }
+.duo h3 { font-family: var(--serif); font-size: clamp(1.9rem, 2.8vw, 2.7rem); letter-spacing: -.016em; line-height: 1.06; text-wrap: balance; }
+.duo h3 a { color: inherit; text-decoration: none; }
+.duo h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+
+.duo-list { margin: clamp(1rem, 1.8vw, 1.5rem) 0 0; padding: 0; list-style: none; }
+.duo-list li + li { border-top: 1px solid var(--line); }
+.duo-supplier .duo-list li + li { border-color: var(--navy-line); }
+.duo-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.15rem;
+  padding-block: .45rem;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+  font-weight: 560;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+/* Överstrykningspennan från kravexemplet drar över namnet */
+.duo-list a span {
+  margin-inline: -.14em;
+  border-radius: .18em;
+  padding-inline: .14em;
+  background: linear-gradient(var(--mark), var(--mark)) 0 0 / 0% 100% no-repeat;
+  transition: background-size .45s var(--ease-out);
+}
+.duo-supplier .duo-list a span { background-image: linear-gradient(rgba(138, 155, 255, .34), rgba(138, 155, 255, .34)); }
+.duo-list a:hover span, .duo-list a:focus-visible span { background-size: 100% 100%; }
+.duo-list a::after {
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .35rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  content: "";
+  opacity: .35;
+  transform: rotate(45deg);
+  transition: transform .4s var(--ease-out), opacity .25s;
+}
+.duo-list a:hover::after, .duo-list a:focus-visible::after { opacity: 1; transform: translateX(.3rem) rotate(45deg); }
+
+/* Beskrivningen byts ut längst ner i halvan när man pekar på en tjänst */
+.duo-default, .duo-desc {
+  position: absolute;
+  right: var(--pr);
+  bottom: var(--foot);
+  left: var(--pl);
+  min-height: 4.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.duo-default { color: var(--muted); }
+.duo-supplier .duo-default { color: #c5cce0; }
+.duo-desc {
+  z-index: 1;
+  background: var(--white);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(.35rem);
+  transition: opacity .3s, transform .45s var(--ease-out);
+}
+.duo-supplier .duo-desc { background: var(--navy); color: var(--white); }
+.duo-list li:hover .duo-desc, .duo-list li:focus-within .duo-desc { opacity: 1; transform: none; }
+
+/* Första gången rutan syns: den mörka halvan skjuts in från höger, sedan fylls listorna på */
+@keyframes duo-wipe {
+  from { clip-path: polygon(104% 0, 104% 0, 104% 100%, 104% 100%); }
+}
+.reveal-ready .duo[data-reveal]:not(.is-in)::before,
+.reveal-ready .duo[data-reveal]:not(.is-in)::after { clip-path: polygon(104% 0, 104% 0, 104% 100%, 104% 100%); }
+.reveal-ready .duo[data-reveal].is-in::before { animation: duo-wipe 1.15s var(--ease-inout) backwards; }
+.reveal-ready .duo[data-reveal].is-in::after { animation: duo-wipe 1.15s var(--ease-inout) .07s backwards; }
+.reveal-ready .duo[data-reveal] h3,
+.reveal-ready .duo[data-reveal] .duo-default,
+.reveal-ready .duo[data-reveal] .duo-list li { transition: opacity .55s var(--k, 0s), transform .7s var(--ease-out) var(--k, 0s); }
+.reveal-ready .duo[data-reveal]:not(.is-in) h3,
+.reveal-ready .duo[data-reveal]:not(.is-in) .duo-default,
+.reveal-ready .duo[data-reveal]:not(.is-in) .duo-list li { opacity: 0; transform: translateY(.6rem); }
+.duo-list li:nth-child(1) { --k: .12s; }
+.duo-list li:nth-child(2) { --k: .19s; }
+.duo-list li:nth-child(3) { --k: .26s; }
+.duo-list li:nth-child(4) { --k: .33s; }
+.duo-default { --k: .42s; }
+/* Den mörka halvan måste hinna in under texten innan den visas */
+.duo-supplier h3 { --k: .82s; }
+.duo-supplier .duo-list li:nth-child(1) { --k: .96s; }
+.duo-supplier .duo-list li:nth-child(2) { --k: 1.03s; }
+.duo-supplier .duo-list li:nth-child(3) { --k: 1.1s; }
+.duo-supplier .duo-default { --k: 1.22s; }
+
+/* Breda skärmar: beskrivningarna ryms på två rader, så rutan kan vara lägre */
+@media (min-width: 84rem) {
+  .duo-side { padding-bottom: calc(var(--foot) + 4.1rem); }
+  .duo-default, .duo-desc { min-height: 3.1rem; }
+}
+
+/* Smalare skärmar: halvorna staplas och beskrivningarna döljs */
+@media (max-width: 64rem) {
+  .duo { display: block; }
+  .duo::before, .duo::after { display: none; }
+  .duo-side { --pl: var(--pad); --pr: var(--pad); padding: 1.8rem var(--pad) 2.6rem; }
+  .duo-supplier { margin-top: -1.3rem; padding: 3.2rem var(--pad) 1.6rem; background: var(--navy); clip-path: polygon(0 1.5rem, 100% 0, 100% 100%, 0 100%); }
+  .duo-default { position: static; max-width: 34rem; min-height: 0; margin-top: .6rem; }
+  .duo-desc {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .duo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .duo-list li:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 36rem) {
+  .duo-default { display: none; }
+  .duo-list { display: block; }
+  .duo-list li:nth-child(2) { border-top: 1px solid var(--line); }
+  .duo-supplier .duo-list li:nth-child(2) { border-color: var(--navy-line); }
+  .duo-list a { min-height: 2.9rem; }
+}
 
 /* ---------- Anbudsbedömningen: leverantörens sida ---------- */
 

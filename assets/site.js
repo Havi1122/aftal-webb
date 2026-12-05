@@ -503,8 +503,10 @@
       });
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
 
-    Array.prototype.forEach.call(document.querySelectorAll('[data-reveal-media], [data-rules]'), function (el) {
-      if (el.hasAttribute('data-rules')) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reveal-media], [data-rules], [data-reveal]'), function (el) {
+      if (el.hasAttribute('data-reveal')) {
+        revealObserver.observe(el);
+      } else if (el.hasAttribute('data-rules')) {
         Array.prototype.forEach.call(el.children, function (row, i) { row.style.setProperty('--d', (i * 0.11) + 's'); });
         revealObserver.observe(el);
       } else {

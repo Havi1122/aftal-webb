@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/styles.css?v=7">
   <script>
     (function (d) {
       d.documentElement.classList.add('js');
@@ -34,7 +34,7 @@
       }
     })(document);
   </script>
-  <script src="/assets/site.js?v=4" defer></script>
+  <script src="/assets/site.js?v=5" defer></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Till innehållet</a>
@@ -84,47 +84,27 @@
     <section class="section services" aria-labelledby="services-title">
       <div class="shell">
         <h2 class="section-title" id="services-title">Våra tjänster</h2>
-        <p class="label service-group">För offentliga beställare</p>
-        <ul class="service-index" role="list" data-rules>
-          <li class="service-row">
-            <h3>Upphandlingskonsult</h3>
-            <p>Stöd från behovsanalys och marknadsdialog till underlag, utvärdering och avtalsuppföljning.</p>
-            <a class="row-link" href="/for-bestallare#upphandlingskonsult">Se upphandlingsstödet</a>
-          </li>
-          <li class="service-row">
-            <h3>Upphandlingsjuridik</h3>
-            <p>Juridisk granskning av krav, utvärderingsmodeller och avtalsvillkor inför annonsering eller beslut.</p>
-            <a class="row-link" href="/for-bestallare#upphandlingsjuridik">Se det juridiska stödet</a>
-          </li>
-          <li class="service-row">
-            <h3>IT och digitalisering</h3>
-            <p>Kravställning för system och digitala tjänster samt stöd för att förenkla inköpsflöden.</p>
-            <a class="row-link" href="/for-bestallare#it-och-digitalisering">Se stödet inom IT</a>
-          </li>
-          <li class="service-row">
-            <h3>Strategiskt inköp</h3>
-            <p>Överblick över inköp och avtal, tydligare prioriteringar och bättre förutsättningar för uppföljning.</p>
-            <a class="row-link" href="/for-bestallare#strategiskt-inkop">Se stödet inom inköp</a>
-          </li>
-        </ul>
-        <p class="label service-group">För företag som lämnar anbud</p>
-        <ul class="service-index" role="list" data-rules>
-          <li class="service-row">
-            <h3>Anbudsbedömning</h3>
-            <p>En genomgång av krav, saknade underlag och utvärdering, med en rekommendation om att lämna anbud eller avstå.</p>
-            <a class="row-link" href="/for-leverantorer#anbudsbedomning">Se anbudsbedömningen</a>
-          </li>
-          <li class="service-row">
-            <h3>Anbudsskrivning</h3>
-            <p>Hjälp att planera arbetet, strukturera svaren och skriva utifrån beställarens krav och utvärderingskriterier.</p>
-            <a class="row-link" href="/for-leverantorer#anbudsskrivning">Se stödet i anbudsarbetet</a>
-          </li>
-          <li class="service-row">
-            <h3>Anbudsgranskning</h3>
-            <p>Kommentarer direkt i ert utkast och en prioriterad lista över vad som ska åtgärdas före inlämning.</p>
-            <a class="row-link" href="/for-leverantorer#anbudsgranskning">Se granskningen</a>
-          </li>
-        </ul>
+        <div class="duo" data-reveal>
+          <div class="duo-side duo-buyer">
+            <h3><a href="/for-bestallare">För er som upphandlar</a></h3>
+            <p class="duo-default">Stöd genom hela upphandlingen eller i den del där ni behöver förstärkning.</p>
+            <ul class="duo-list" role="list">
+              <li><a href="/for-bestallare#upphandlingskonsult"><span>Upphandlingskonsult</span></a><p class="duo-desc">Stöd från behovsanalys och marknadsdialog till underlag, utvärdering och avtalsuppföljning.</p></li>
+              <li><a href="/for-bestallare#upphandlingsjuridik"><span>Upphandlingsjuridik</span></a><p class="duo-desc">Juridisk granskning av krav, utvärderingsmodeller och avtalsvillkor inför annonsering eller beslut.</p></li>
+              <li><a href="/for-bestallare#it-och-digitalisering"><span>IT och digitalisering</span></a><p class="duo-desc">Kravställning för system och digitala tjänster samt stöd för att förenkla inköpsflöden.</p></li>
+              <li><a href="/for-bestallare#strategiskt-inkop"><span>Strategiskt inköp</span></a><p class="duo-desc">Överblick över inköp och avtal, tydligare prioriteringar och bättre förutsättningar för uppföljning.</p></li>
+            </ul>
+          </div>
+          <div class="duo-side duo-supplier">
+            <h3><a href="/for-leverantorer">För er som lämnar anbud</a></h3>
+            <p class="duo-default">Från frågan om ni ska lämna anbud till sista granskningen före inlämning.</p>
+            <ul class="duo-list" role="list">
+              <li><a href="/for-leverantorer#anbudsbedomning"><span>Anbudsbedömning</span></a><p class="duo-desc">En genomgång av krav, saknade underlag och utvärdering, med en rekommendation om att lämna anbud eller avstå.</p></li>
+              <li><a href="/for-leverantorer#anbudsskrivning"><span>Anbudsskrivning</span></a><p class="duo-desc">Hjälp att planera arbetet, strukturera svaren och skriva utifrån beställarens krav och utvärderingskriterier.</p></li>
+              <li><a href="/for-leverantorer#anbudsgranskning"><span>Anbudsgranskning</span></a><p class="duo-desc">Kommentarer direkt i ert utkast och en prioriterad lista över vad som ska åtgärdas före inlämning.</p></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
