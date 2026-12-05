@@ -23,12 +23,13 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/styles.css?v=5">
   <script>
     document.documentElement.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
   </script>
   <script src="/assets/site.js?v=3" defer></script>
+  <script src="/assets/contact-form.js?v=1" defer></script>
 </head><body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
   <header class="site-header" data-header>
@@ -54,19 +55,132 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="contact-details">
-      <div class="shell split-content">
-        <div>
-          <h2 class="section-title" id="contact-details">Inför ett första samtal</h2>
-          <p>Beskriv ert behov, var ni befinner er i processen och vilka tider som styr. Det räcker för att vi tillsammans ska kunna ringa in ett första steg.</p>
-          <ul class="plain-list link-list">
-            <li><a class="text-link" href="/for-bestallare">Se stödet för offentliga beställare</a></li>
-            <li><a class="text-link" href="/for-leverantorer">Se stödet för företag som lämnar anbud</a></li>
-          </ul>
+    <section class="section contact-section" aria-labelledby="form-title">
+      <div class="shell contact-layout">
+        <div class="contact-main">
+          <h2 class="section-title" id="form-title">Berätta om ert ärende</h2>
+          <p class="contact-intro">Ju mer vi vet från början, desto bättre blir det första samtalet. Fält med <span class="req-mark" aria-hidden="true">*</span> måste fyllas i.</p>
+
+          <form class="contact-form" id="kontaktformular" action="https://formsubmit.co/kontakt@aftal.se" method="POST" data-contact-form data-endpoint="https://formsubmit.co/ajax/kontakt@aftal.se" novalidate>
+            <input type="hidden" name="_subject" value="Ny förfrågan via aftal.se">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://aftal.se/kontakt?skickat=1">
+            <div class="hp" aria-hidden="true">
+              <label>Lämna det här fältet tomt <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <fieldset class="field role-field" aria-describedby="fel-roll">
+              <legend>Jag kontaktar er som <span class="req-mark" aria-hidden="true">*</span></legend>
+              <div class="role-options">
+                <label class="role-option">
+                  <input type="radio" name="Roll" value="Offentlig beställare" required>
+                  <span><strong>Offentlig beställare</strong><small>Myndighet, kommun, region eller bolag som upphandlar</small></span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="Roll" value="Leverantör" required>
+                  <span><strong>Leverantör</strong><small>Företag som lämnar eller överväger att lämna anbud</small></span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="Roll" value="Annat" required>
+                  <span><strong>Annat</strong><small>Ett annat ärende eller en allmän fråga</small></span>
+                </label>
+              </div>
+              <p class="field-error" id="fel-roll" hidden>Välj vem du kontaktar oss som.</p>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="namn">Namn <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="namn" name="Namn" autocomplete="name" required maxlength="120" aria-describedby="fel-namn">
+                <p class="field-error" id="fel-namn" hidden>Skriv ditt namn.</p>
+              </div>
+              <div class="field">
+                <label for="organisation">Organisation <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="organisation" name="Organisation" autocomplete="organization" required maxlength="160" aria-describedby="fel-organisation">
+                <p class="field-error" id="fel-organisation" hidden>Skriv vilken organisation du kommer från.</p>
+              </div>
+              <div class="field">
+                <label for="epost">E-post <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="epost" name="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="fel-epost">
+                <p class="field-error" id="fel-epost" hidden>Skriv en giltig e-postadress, till exempel namn@organisation.se.</p>
+              </div>
+              <div class="field">
+                <label for="telefon">Telefon <span class="opt">(valfritt)</span></label>
+                <input type="tel" id="telefon" name="Telefon" autocomplete="tel" inputmode="tel" maxlength="40">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="arende">Vad gäller det? <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="arende" name="Ärende" required aria-describedby="fel-arende" data-topic>
+                  <option value="">Välj ärende</option>
+                  <optgroup label="För beställare" data-role="Offentlig beställare">
+                    <option>Planera en kommande upphandling</option>
+                    <option>Behovsanalys och kravställning</option>
+                    <option>Utvärdering av anbud</option>
+                    <option>Avtalsuppföljning</option>
+                  </optgroup>
+                  <optgroup label="För leverantörer" data-role="Leverantör">
+                    <option>Ska vi lämna anbud?</option>
+                    <option>Hjälp att skriva anbud</option>
+                    <option>Granskning före inlämning</option>
+                    <option>Tilldelningsbeslut eller överprövning</option>
+                  </optgroup>
+                  <optgroup label="Övrigt" data-role="alla">
+                    <option>Juridisk fråga om avtal</option>
+                    <option>Något annat</option>
+                  </optgroup>
+                </select>
+                <p class="field-error" id="fel-arende" hidden>Välj vad ärendet gäller.</p>
+              </div>
+              <div class="field">
+                <label for="tidplan">När behöver ni hjälp? <span class="opt">(valfritt)</span></label>
+                <select id="tidplan" name="Tidplan">
+                  <option value="">Välj tidplan</option>
+                  <option>Så snart som möjligt</option>
+                  <option>Inom en månad</option>
+                  <option>Inom en till tre månader</option>
+                  <option>Längre fram</option>
+                  <option>Vet inte än</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="meddelande">Beskriv ert behov <span class="req-mark" aria-hidden="true">*</span></label>
+              <p class="field-hint" id="tips-meddelande">Vad ska upphandlas eller vilket anbud gäller det, var står ni i processen och vilka datum styr?</p>
+              <textarea id="meddelande" name="Meddelande" rows="6" required maxlength="4000" aria-describedby="tips-meddelande fel-meddelande"></textarea>
+              <p class="field-error" id="fel-meddelande" hidden>Skriv några rader om vad det gäller.</p>
+            </div>
+
+            <p class="form-note">Vi använder uppgifterna bara för att besvara din förfrågan.</p>
+
+            <div class="form-actions">
+              <button class="button button-dark button-lg" type="submit" data-submit>Skicka förfrågan</button>
+              <p class="form-status" role="status" aria-live="polite" data-status></p>
+            </div>
+          </form>
+
+          <div class="form-success" id="tack" tabindex="-1" hidden data-success>
+            <h3>Tack, vi har fått ditt meddelande.</h3>
+            <p>Vi återkommer så snart vi kan. Brådskar det går det också bra att mejla oss direkt på <a class="text-link" href="mailto:kontakt@aftal.se">kontakt@aftal.se</a>.</p>
+          </div>
         </div>
-        <aside class="feature-box" aria-label="Kontaktuppgifter">
-          <h2>Kontaktuppgifter</h2>
-          <p>Vår e-postadress kommer upp här inom kort.</p>
+
+        <aside class="contact-aside" aria-label="Kontaktuppgifter och tips">
+          <div class="feature-box">
+            <h2>Kontaktuppgifter</h2>
+            <p class="contact-line"><span>E-post</span><a class="text-link" href="mailto:kontakt@aftal.se">kontakt@aftal.se</a></p>
+          </div>
+          <div class="contact-tips">
+            <h2>Inför ett första samtal</h2>
+            <p>Beskriv ert behov, var ni befinner er i processen och vilka tider som styr. Det räcker för att vi tillsammans ska kunna ringa in ett första steg.</p>
+            <ul class="plain-list link-list">
+              <li><a class="text-link" href="/for-bestallare">Se stödet för offentliga beställare</a></li>
+              <li><a class="text-link" href="/for-leverantorer">Se stödet för företag som lämnar anbud</a></li>
+            </ul>
+          </div>
         </aside>
       </div>
     </section>
