@@ -1,0 +1,504 @@
+/* Kravexempel: tre exempel, tre sätt att visa att kravet går att pröva.
+   Support visas med en klocka, erfarenhet som ett granskat underlag och användbarhet som ett användartest.
+   Allt nedan beskriver slutläget, som visas utan JavaScript och med reducerad rörelse.
+   Rörelsen läggs på av kravexempel.js med klasserna is-live (redo) och is-on (spelas). */
+
+/* ---------- Kapitelnavigeringen ---------- */
+
+.kx-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.kx-nav-inner {
+  display: flex;
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kx-nav-inner::-webkit-scrollbar { display: none; }
+.kx-nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3.1rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .25s;
+}
+.kx-nav a:focus-visible { outline-offset: -3px; }
+.kx-nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: color .25s; }
+.kx-nav a:hover, .kx-nav a[aria-current] { color: var(--ink); }
+.kx-nav a[aria-current] svg { color: var(--signal); }
+.kx-nav-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Gemensamt för kapitlen ---------- */
+
+.kx { padding-block: clamp(4.5rem, 8vw, 8rem); scroll-margin-top: 2.1rem; }
+.kx-head { max-width: 34rem; }
+.kx-head-wide { max-width: 46rem; }
+.kx-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -.018em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.kx-intro { max-width: 34rem; margin-top: 1rem; color: var(--muted); line-height: 1.6; }
+
+/* Kravet före och efter granskning */
+.kx-req {
+  border-radius: .4rem;
+  background: var(--white);
+  box-shadow: 0 1px 0 rgba(24, 32, 56, .06), 0 28px 56px -34px rgba(24, 32, 56, .4);
+  padding: 1rem clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.35rem, 2.6vw, 2rem);
+}
+.kx-req figcaption {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .9rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .75rem;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.kx-req figcaption::before { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: #9aa2b6; content: ""; }
+.kx-after figcaption::before { background: var(--signal); }
+.kx-req blockquote p {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -.008em;
+  line-height: 1.4;
+}
+.kx-before blockquote p { color: #5d667c; }
+.kx-after { box-shadow: inset 3px 0 0 var(--signal), 0 1px 0 rgba(24, 32, 56, .06), 0 28px 56px -34px rgba(24, 32, 56, .4); }
+.kx-after-note { margin-top: 1rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+
+/* Det otydliga ordet stryks under med en våglinje, som när rättstavningen hittar något */
+.kx-vague { position: relative; color: var(--ink); }
+.kx-vague::after {
+  position: absolute;
+  right: 0;
+  bottom: -.24em;
+  left: 0;
+  height: .3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5' viewBox='0 0 10 5'%3E%3Cpath d='M0 3.6Q2.5 .6 5 3.6T10 3.6' fill='none' stroke='%230016fe' stroke-width='1.25'/%3E%3C/svg%3E") repeat-x 0 50% / .5em .25em;
+  clip-path: inset(0 0 0 0);
+  content: "";
+}
+
+/* ---------- 1. Support: läsarterna och klockan ---------- */
+
+.kx-support { background: var(--paper); }
+.kx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 6vw, 6.5rem);
+  align-items: center;
+}
+.kx-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.4rem 0 0; }
+.kx-readings > div { position: relative; border-radius: .35rem; background: var(--mist); padding: .7rem .95rem .8rem; }
+.kx-readings > div::before {
+  position: absolute;
+  top: -.32rem;
+  left: 1.1rem;
+  width: .65rem;
+  height: .65rem;
+  background: var(--mist);
+  transform: rotate(45deg);
+  content: "";
+}
+.kx-readings dt { position: relative; color: var(--muted); font-size: .8125rem; font-weight: 600; line-height: 1.3; }
+.kx-readings dd { position: relative; margin: .15rem 0 0; font-family: var(--serif); font-size: clamp(1.15rem, 1.5vw, 1.3rem); font-weight: 560; line-height: 1.25; }
+
+.kx-questions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.2vw, 3.25rem);
+  margin: clamp(3.5rem, 7vw, 6rem) 0;
+  padding: 0;
+  list-style: none;
+}
+.kx-questions li { border-top: 1px solid var(--line); padding-top: 1.35rem; }
+.kx-questions h3 { margin-bottom: .6rem; font-family: var(--serif); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; text-wrap: balance; }
+.kx-questions li > p:not(.who) { color: var(--muted); font-size: .96875rem; line-height: 1.6; }
+.kx-more { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+
+.kx-clock {
+  border-radius: .55rem;
+  background: var(--navy);
+  color: var(--white);
+  padding: 1.1rem clamp(1.25rem, 2.6vw, 2rem) 1.35rem;
+  box-shadow: 0 30px 60px -36px rgba(20, 26, 47, .7);
+}
+.kx-clock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--navy-line);
+  padding-bottom: .85rem;
+  color: rgba(255, 255, 255, .72);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.kx-clock-tag { border-radius: 999px; background: rgba(138, 155, 255, .18); padding: .2rem .65rem; color: var(--white); font-size: .75rem; font-weight: 700; }
+.kx-clock-label { margin-top: 1.1rem; color: rgba(255, 255, 255, .72); font-size: .8125rem; font-weight: 600; }
+.kx-clock-value { font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.kx-clock-value span { display: inline-block; min-width: 2ch; text-align: right; }
+.kx-clock-track { position: relative; height: .55rem; margin-top: 1rem; overflow: hidden; border-radius: 999px; background: var(--navy-line); }
+.kx-clock-fill { position: absolute; inset: 0 auto 0 0; width: calc(19 / 30 * 100%); border-radius: inherit; background: var(--signal-on-dark); transform-origin: left; }
+.kx-clock-scale { display: flex; justify-content: space-between; margin-top: .45rem; color: rgba(255, 255, 255, .6); font-size: .75rem; font-weight: 600; }
+.kx-clock-log { margin: 1.1rem 0 0; padding: 0; border-top: 1px solid var(--navy-line); list-style: none; }
+.kx-clock-log li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem .75rem;
+  border-bottom: 1px solid var(--navy-line);
+  padding-block: .6rem;
+  color: rgba(255, 255, 255, .86);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.kx-clock-log time { color: var(--white); font-weight: 700; font-variant-numeric: tabular-nums; }
+.kx-clock-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  border-radius: 999px;
+  background: var(--signal-on-dark);
+  padding: .15rem .6rem .15rem .45rem;
+  color: var(--navy-deep);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.kx-clock-ok svg, .kx-protocol-ok svg { width: .8rem; height: .8rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kx-clock-foot { margin-top: .85rem; color: rgba(255, 255, 255, .6); font-size: .8125rem; }
+
+/* ---------- 2. Erfarenhet: ett granskat underlag med kommentarer i marginalen ---------- */
+
+.kx-experience { background: var(--navy); color: var(--white); }
+.kx-experience .kx-intro { color: rgba(255, 255, 255, .76); }
+.kx-experience :focus-visible { outline-color: var(--ice); }
+.kx-review {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.kx-review-doc {
+  position: relative;
+  z-index: 1;
+  border-radius: .4rem;
+  background: var(--white);
+  color: var(--ink);
+  padding: 1rem clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.75rem, 3.4vw, 3rem);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .55);
+}
+.kx-review-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .85rem;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.kx-review-bar span:last-child { flex: none; white-space: nowrap; }
+.kx-review-old { color: #8a91a6; font-family: var(--serif); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; }
+.kx-review-old del {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 1.5px;
+  text-decoration: none;
+}
+.kx-review-new { margin-top: 1.25rem; font-family: var(--serif); font-size: clamp(1.35rem, 2.15vw, 1.85rem); font-weight: 500; letter-spacing: -.008em; line-height: 1.55; }
+.kx-mark {
+  border-radius: .2em;
+  background: linear-gradient(var(--ice), var(--ice)) no-repeat 0 0 / 100% 100%;
+  padding: .04em .12em;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color .25s;
+}
+.kx-mark.is-focus { background-color: var(--ice); background-image: linear-gradient(rgba(0, 22, 254, .16), rgba(0, 22, 254, .16)); }
+/* Inline, inte inline-block: då kan raden inte brytas mellan taggen och skiljetecknet efter */
+.kx-mark-tag {
+  margin-left: .3rem;
+  border-radius: 999px;
+  background: var(--signal);
+  padding: .24em .48em;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: .625rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: .55em;
+  transition: opacity .3s;
+}
+.kx-comments { position: relative; margin: 0; padding: 0; list-style: none; }
+.kx-comment {
+  border-radius: .4rem;
+  background: var(--white);
+  color: var(--ink);
+  padding: 1rem 1.15rem 1.15rem;
+  box-shadow: inset 3px 0 0 var(--signal), 0 24px 48px -32px rgba(0, 0, 0, .6);
+}
+.kx-comment + .kx-comment { margin-top: 1rem; }
+.kx-comment .who { margin-bottom: .5rem; font-size: .8125rem; }
+.kx-comment .avatar { width: 1.5rem; height: 1.5rem; font-size: .6875rem; }
+.kx-comment h3 { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.25; text-wrap: balance; }
+.kx-comment p:not(.who) { margin-top: .45rem; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+/* När skriptet har placerat varje kommentar i höjd med sitt stycke */
+.kx-review.is-placed .kx-comment { position: absolute; right: 0; left: 0; margin: 0; }
+.kx-review-lines { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.kx-review-lines path { fill: none; stroke: var(--signal-on-dark); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke .25s, stroke-width .25s; }
+.kx-review-lines circle { fill: var(--signal-on-dark); }
+.kx-review-lines .is-focus { stroke: var(--white); stroke-width: 2; }
+
+/* ---------- 3. Användbarhet: tråden och användartestet ---------- */
+
+.kx-usability { background: var(--mist); }
+.kx-usability-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+}
+.kx-usability-copy { order: 2; }
+.kx-test-wrap { position: sticky; top: calc(var(--header-h) + 4.85rem); order: 1; }
+.kx-req-compact { margin-top: 2rem; }
+.kx-usability .kx-after { margin-top: 2.5rem; }
+
+.kx-thread { margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.kx-thread li { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1.1rem; padding-bottom: 1.75rem; }
+.kx-thread li:last-child { padding-bottom: 0; }
+.kx-thread li:not(:last-child)::before,
+.kx-thread li:not(:last-child)::after {
+  position: absolute;
+  top: 1rem;
+  bottom: -1rem;
+  left: calc(1rem - 1px);
+  width: 2px;
+  content: "";
+}
+.kx-thread li:not(:last-child)::before { background: var(--ice); }
+.kx-thread li:not(:last-child)::after { background: var(--signal); transform-origin: top; }
+.kx-thread .avatar { position: relative; z-index: 1; width: 2rem; height: 2rem; font-size: .8125rem; box-shadow: 0 0 0 4px var(--mist); }
+.kx-thread-who { color: var(--signal); font-size: .875rem; font-weight: 650; line-height: 2rem; }
+.kx-thread h3 { font-family: var(--serif); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; text-wrap: balance; }
+.kx-thread li > div > p:last-child { margin-top: .45rem; color: var(--muted); font-size: .96875rem; line-height: 1.6; }
+
+.kx-test-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: .6rem;
+  background: var(--white);
+  box-shadow: 0 1px 0 rgba(24, 32, 56, .06), 0 36px 70px -40px rgba(24, 32, 56, .5);
+}
+.kx-test-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid var(--line);
+  padding: .7rem 1rem;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.kx-test-lights { display: flex; gap: .3rem; }
+.kx-test-lights i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--line); }
+.kx-test-app { color: var(--ink); }
+.kx-test-count { margin-left: auto; color: var(--signal); font-variant-numeric: tabular-nums; }
+.kx-test-dots { display: flex; gap: .4rem; margin: 0; padding: 1rem 1.25rem 0; list-style: none; }
+.kx-test-dots li { height: .3rem; flex: 1; border-radius: 999px; background: var(--signal); }
+.kx-test-screen { position: relative; height: 16rem; }
+.kx-view { position: absolute; inset: 0; display: none; padding: 1.1rem 1.25rem 1.25rem; }
+.kx-view.is-current { display: block; }
+.kx-view-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.kx-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .9rem; }
+.kx-tiles span { border-radius: .35rem; background: var(--mist); padding: .6rem .75rem; color: var(--muted); font-size: .75rem; font-weight: 600; }
+.kx-tiles b { display: block; color: var(--ink); font-size: 1.25rem; line-height: 1.2; }
+.kx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  margin-top: .9rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: .45rem 1.1rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 650;
+  transition: transform .15s, background-color .2s;
+}
+.kx-btn-primary { border-color: transparent; background: var(--signal); color: var(--white); }
+.kx-options { display: grid; gap: .45rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.kx-options li { border: 1px solid var(--line); border-radius: .4rem; padding: .5rem .8rem; font-size: .9rem; font-weight: 600; transition: background-color .2s, border-color .2s; }
+.kx-field { display: block; min-height: 2.5rem; margin-top: .8rem; border: 1px solid var(--line); border-radius: .4rem; padding: .5rem .8rem; font-size: .9375rem; }
+.kx-field-area { min-height: 4.4rem; }
+.kx-summary { margin: .7rem 0 0; }
+.kx-summary div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: .35rem; font-size: .875rem; }
+.kx-summary dt { color: var(--muted); }
+.kx-summary dd { margin: 0; font-weight: 600; text-align: right; }
+.kx-view-done { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.kx-view-done.is-current { display: flex; }
+.kx-done-mark { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; margin-bottom: .9rem; border-radius: 50%; background: var(--signal); }
+.kx-done-mark svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kx-view-note { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+.kx-cursor { position: absolute; top: 0; left: 0; z-index: 3; width: 1.35rem; height: 1.35rem; opacity: 0; pointer-events: none; }
+.kx-cursor svg { display: block; width: 100%; height: 100%; fill: var(--navy); stroke: var(--white); stroke-linejoin: round; stroke-width: 1.2; filter: drop-shadow(0 2px 3px rgba(20, 26, 47, .35)); }
+.kx-cursor::before {
+  position: absolute;
+  top: -.5rem;
+  left: -.5rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: rgba(0, 22, 254, .28);
+  opacity: 0;
+  content: "";
+}
+
+.kx-protocol { margin-top: 1rem; border-radius: .5rem; background: var(--white); padding: .9rem 1.15rem 1rem; box-shadow: 0 1px 0 rgba(24, 32, 56, .06); }
+.kx-protocol-title { color: var(--muted); font-size: .8125rem; font-weight: 650; }
+.kx-protocol-rows { margin: .4rem 0 0; padding: 0; list-style: none; }
+.kx-protocol-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 5.6rem;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: .5rem;
+  font-size: .875rem;
+}
+.kx-protocol-rows li > span:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
+.kx-protocol-ok { display: inline-flex; align-items: center; justify-content: flex-end; gap: .3rem; color: var(--signal); font-weight: 700; }
+
+/* ---------- Rörelse ---------- */
+
+/* Det otydliga ordet stryks under, sedan glider läsarterna fram */
+.kx-before.is-live:not(.is-on) .kx-vague::after { clip-path: inset(0 100% 0 0); }
+.kx-before.is-live:not(.is-on) .kx-readings > div { opacity: 0; transform: translateY(-.45rem); }
+.kx-before.is-on .kx-vague::after { transition: clip-path .7s var(--ease-inout) .35s; }
+.kx-before.is-on .kx-readings > div { transition: opacity .45s calc(1.05s + var(--k) * .3s), transform .6s var(--ease-out) calc(1.05s + var(--k) * .3s); }
+
+/* Klockan går från noll till nitton minuter, sedan kommer bekräftelsen */
+.kx-clock.is-live:not(.is-on) .kx-clock-fill { transform: scaleX(0); }
+.kx-clock.is-live:not(.is-done) .kx-clock-confirm { opacity: 0; transform: translateY(.35rem); }
+.kx-clock.is-live:not(.is-done) .kx-clock-ok { opacity: 0; transform: scale(.6); }
+.kx-clock.is-on .kx-clock-fill { transition: transform 2.4s cubic-bezier(.33, 1, .68, 1) .25s; }
+.kx-clock.is-done .kx-clock-confirm { transition: opacity .4s, transform .5s var(--ease-out); }
+.kx-clock.is-done .kx-clock-ok { transition: opacity .3s .3s, transform .5s cubic-bezier(.34, 1.56, .64, 1) .3s; }
+
+/* Granskningen: det gamla kravet stryks, det nya skrivs in och kommentarerna kommer en i taget */
+.kx-review.is-live:not(.is-on) .kx-review-old del { background-size: 0% 1.5px; }
+.kx-review.is-live:not(.is-on) .kx-review-new { opacity: 0; transform: translateY(.5rem); }
+.kx-review.is-live:not(.is-on) .kx-mark { background-size: 0% 100%; }
+.kx-review.is-live:not(.is-on) .kx-mark-tag { opacity: 0; }
+.kx-review.is-live:not(.is-on) .kx-comment { opacity: 0; transform: translateX(1.25rem); }
+.kx-review.is-live:not(.is-on) .kx-review-lines path { stroke-dashoffset: 1; }
+.kx-review.is-live:not(.is-on) .kx-review-lines circle { opacity: 0; }
+.kx-review.is-on .kx-review-old del { transition: background-size .7s var(--ease-inout) .2s; }
+.kx-review.is-on .kx-review-new { transition: opacity .6s .75s, transform .7s var(--ease-out) .75s; }
+.kx-review.is-on .kx-mark { transition: background-size .6s var(--ease-inout) calc(1.5s + var(--k) * 1.05s), background-color .25s; }
+.kx-review.is-on .kx-mark-tag { transition: opacity .35s calc(1.95s + var(--k) * 1.05s); }
+.kx-review.is-on .kx-review-lines circle { transition: opacity .3s calc(1.9s + var(--k) * 1.05s); }
+.kx-review.is-on .kx-review-lines path { transition: stroke-dashoffset .55s var(--ease-inout) calc(1.95s + var(--k) * 1.05s), stroke .25s, stroke-width .25s; }
+.kx-review.is-on .kx-comment { transition: opacity .5s calc(2.25s + var(--k) * 1.05s), transform .6s var(--ease-out) calc(2.25s + var(--k) * 1.05s); }
+
+/* Tråden fylls i takt med läsningen */
+.kx-thread.is-live .avatar { transition: background-color .4s, color .4s, box-shadow .4s; }
+.kx-thread.is-live li > div { transition: opacity .5s; }
+.kx-thread.is-live li:not(.is-on) .avatar { background: var(--white); color: var(--signal); box-shadow: inset 0 0 0 1.5px var(--signal), 0 0 0 4px var(--mist); }
+.kx-thread.is-live li:not(.is-on) > div { opacity: .55; }
+.kx-thread.is-live li:not(:last-child)::after { transform: scaleY(0); transition: transform .6s var(--ease-inout); }
+.kx-thread.is-live li:has(+ li.is-on)::after { transform: scaleY(1); }
+
+/* Användartestet: skriptet styr vilken vy som visas och var markören är */
+.kx-test.is-live .kx-view {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(1rem);
+  transition: opacity .3s, transform .4s var(--ease-out), visibility 0s .4s;
+}
+.kx-test.is-live .kx-view-done { display: flex; }
+.kx-test.is-live .kx-view.is-current { opacity: 1; visibility: visible; transform: none; transition: opacity .35s .1s, transform .45s var(--ease-out) .1s, visibility 0s; }
+.kx-test.is-live .kx-test-dots li { background: var(--line); transition: background-color .3s; }
+.kx-test.is-live .kx-test-dots li.is-done { background: var(--signal); }
+.kx-test.is-live .kx-cursor { opacity: 1; transition: transform .7s var(--ease-inout), opacity .3s; }
+.kx-test.is-live .kx-cursor.is-hidden { opacity: 0; }
+.kx-cursor.is-click::before { animation: kx-ripple .45s var(--ease-out); }
+.kx-btn.is-pressed { transform: scale(.94); }
+.kx-btn-primary.is-pressed { background: #0012cc; }
+.kx-options li.is-pressed { border-color: var(--signal); background: var(--ice-soft); }
+.kx-field.is-typing::after {
+  display: inline-block;
+  width: 1px;
+  height: 1.05em;
+  margin-left: 1px;
+  background: var(--ink);
+  vertical-align: -.15em;
+  animation: kx-caret 1s steps(1) infinite;
+  content: "";
+}
+.kx-done-mark { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.kx-test.is-live .kx-view-done:not(.is-current) .kx-done-mark { transform: scale(.4); }
+.kx-protocol.is-live li > span:not(:first-child) { transition: opacity .35s; }
+.kx-protocol.is-live li:not(.is-on) > span:not(:first-child) { opacity: 0; }
+
+@keyframes kx-ripple {
+  0% { opacity: 1; transform: scale(.3); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes kx-caret { 50% { opacity: 0; } }
+
+/* ---------- Mindre skärmar ---------- */
+
+@media (max-width: 60rem) {
+  .kx-questions { grid-template-columns: minmax(0, 1fr); gap: 0; margin-block: clamp(2.5rem, 6vw, 4rem); }
+  .kx-questions li { padding-block: 1.35rem; }
+  .kx-questions li:last-child { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 56rem) {
+  .kx-row, .kx-usability-layout, .kx-review { grid-template-columns: minmax(0, 1fr); }
+  .kx-row { gap: 2rem; }
+  .kx-row-result { gap: 1.5rem; }
+  .kx-review { gap: 1.25rem; }
+  .kx-review-lines { display: none; }
+  .kx-usability-copy, .kx-test-wrap { order: initial; }
+  .kx-test-wrap { position: static; margin-top: .5rem; }
+}
+@media (max-width: 26rem) {
+  .kx-nav svg { display: none; }
+  .kx-clock-ok { grid-column: 2; justify-self: start; }
+  .kx-readings { grid-template-columns: minmax(0, 1fr); }
+  .kx-test-screen { height: 16.5rem; }
+}
