@@ -29,6 +29,8 @@
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
   </script>
   <script src="/assets/site.js?v=6" defer></script>
+  <link rel="stylesheet" href="/analysval.css">
+  <script defer src="/besoksanalys.js"></script>
 </head><body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
   <header class="site-header" data-header>
@@ -50,7 +52,7 @@
       <div class="shell inner-hero-body inner-hero-copy">
         <p class="kicker">Integritetspolicy</p>
         <h1 class="inner-title" id="page-title">Så hanterar vi personuppgifter.</h1>
-        <p class="inner-lede">Här står vilka uppgifter Aftal behandlar när du kontaktar oss, varför vi gör det och vilka rättigheter du har.</p>
+        <p class="inner-lede">Här står vilka uppgifter Aftal behandlar när du kontaktar oss eller besöker aftal.se, varför vi gör det och vilka rättigheter du har.</p>
       </div>
     </section>
 
@@ -66,14 +68,15 @@
 
           <h2>Varför vi behandlar dem</h2>
           <p>Vi använder uppgifterna för att besvara din förfrågan och, om du vill gå vidare, för att lämna pris och planera ett uppdrag. Den rättsliga grunden är vårt berättigade intresse av att kunna besvara förfrågningar och förbereda uppdrag (artikel 6.1 f i dataskyddsförordningen).</p>
-          <p>Vi säljer inga uppgifter och använder dem inte för marknadsföring.</p>
+          <p>Vi säljer inga uppgifter. Vi använder inte dina kontaktuppgifter för marknadsföring.</p>
 
           <h2>Vilka som tar emot uppgifterna</h2>
-          <p>Vi använder tre leverantörer som kommer i kontakt med uppgifter:</p>
+          <p>Följande tjänster används på webbplatsen och vid kontakt med oss.</p>
           <ul>
             <li><strong>Zoho</strong> levererar vår e-post. Den lagras i Zohos datacenter inom EU.</li>
             <li><strong>FormSubmit</strong> förmedlar kontaktformuläret till vår e-post.</li>
             <li><strong>GitHub</strong> är webbhotell för aftal.se och loggar besökares IP-adresser för att skydda tjänsten.</li>
+            <li><strong>Speja</strong> behandlar IP-adress och sidkategori för Aftals besöksanalys om du tillåter det. Mottagaren körs på OpenAI Sites med Cloudflare.</li>
           </ul>
 
           <h2>Överföring utanför EU och EES</h2>
@@ -82,14 +85,17 @@
           <h2>Hur länge vi sparar uppgifterna</h2>
           <p>Vi sparar en förfrågan så länge den behövs för att besvara dig. Leder den inte till något uppdrag raderar vi den inom tolv månader. Blir ni kund sparar vi det som bokföringslagen kräver i sju år.</p>
 
-          <h2>Kakor och besöksstatistik</h2>
-          <p>Aftal.se sätter inga kakor och mäter inte besök. Typsnitten ligger på vår egen webbplats och hämtas inte från någon annan tjänst.</p>
+          <h2 id="besoksanalys">Besöksanalys och ditt val</h2>
+          <p>Om du väljer Tillåt analys använder vi Speja för att se vilka tjänster som väcker intresse och vilka företag som kan besöka oss. Behandlingen bygger på ditt samtycke. Du kan använda hela webbplatsen utan analys.</p>
+          <p>Speja jämför IP-adressen med lokala uppgifter om företagsnät. Delade nät kan ge en missvisande bild. Speja får sidans kategori, aldrig det du skriver i kontaktformuläret. Vi skickar inga besöksadresser till ipapi.is från aftal.se.</p>
+          <p>I Aftals privata rapport lagras sammanräknade sidvisningar per dag, kategori och möjligt företag i 30 dagar. Vi sparar inga IP-adresser i rapporten och använder inga spårningskakor. Behandling hos driftleverantörer kan ske utanför EU och EES.</p>
+          <p>Vi sparar ditt val i webbläsarens lokala lagring i 90 dagar. Du kan när som helst återkalla ditt samtycke genom att välja Besöksanalys i sidfoten och sedan Nej tack. Då upphör framtida mätning. Redan sammanräknad statistik ligger kvar under den angivna tiden.</p>
 
           <h2>Dina rättigheter</h2>
           <p>Du har rätt att få veta vilka uppgifter vi har om dig, få felaktiga uppgifter rättade, få uppgifter raderade, begära att behandlingen begränsas och invända mot den. Mejla <a class="text-link" href="mailto:kontakt@aftal.se">kontakt@aftal.se</a> så hjälper vi dig.</p>
           <p>Är du missnöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten, <a class="text-link" href="https://www.imy.se/" rel="noopener">imy.se</a>.</p>
 
-          <p class="legal-updated">Senast uppdaterad 5 december 2026.</p>
+          <p class="legal-updated">Senast uppdaterad 16 december 2026.</p>
         </div>
       </div>
     </section>
@@ -119,8 +125,21 @@
     <div class="shell footer-inner">
       <a class="wordmark" href="/" aria-label="Aftal, startsida"><img src="/assets/aftal-logo-sm.png" width="258" height="96" alt="aftal." loading="lazy"></a>
       <p>Upphandling, anbud och juridik</p>
-      <nav aria-label="Genvägar"><a href="/om-oss">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy" aria-current="page">Integritetspolicy</a></nav>
+      <nav aria-label="Genvägar"><a href="/om-oss">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy" aria-current="page">Integritetspolicy</a><button type="button" aria-controls="analysval" aria-expanded="false" data-analysval hidden>Besöksanalys</button></nav>
     </div>
   </footer>
+  <aside id="analysval" tabindex="-1" aria-labelledby="analysrubrik" hidden>
+    <h2 id="analysrubrik">Besöksanalys hos Aftal</h2>
+    <p>Får vi använda din IP-adress för att uppskatta vilka företag som besöker oss och vilka tjänster de är intresserade av? Det är frivilligt.</p>
+    <details>
+      <summary>Så använder vi uppgifterna</summary>
+      <p>Med ditt samtycke använder Aftal Speja för att följa upp intresset från företag. Speja jämför IP-adressen med ett lokalt register över företagsnät. Delade nät kan ge osäkra träffar.</p>
+      <p>I den privata rapporten sparas antal sidvisningar per dag, sidkategori och möjligt företag i 30 dagar. Rapporterna innehåller inga IP-adresser, sökfrågor eller namn på besökare. Vi använder inga spårningskakor.</p>
+      <p>Ditt val sparas i den här webbläsaren i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Ett nej påverkar inte hur du kan använda sajten.</p>
+      <p><a href="/integritetspolicy#besoksanalys">Läs vår integritetspolicy</a></p>
+    </details>
+    <p data-lage role="status"></p>
+    <div class="analysknappar"><button data-no type="button">Nej tack</button><button data-yes type="button">Tillåt analys</button></div>
+  </aside>
 </body>
 </html>

@@ -30,6 +30,8 @@
   </script>
   <script src="/assets/site.js?v=6" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hur tidigt behöver vi höra av oss?", "acceptedAnswer": {"@type": "Answer", "text": "Så tidigt som möjligt, helst när upphandlingen annonseras. Berätta när anbudet ska in, så får ni ett leveransdatum för bedömningen innan vi börjar."}}, {"@type": "Question", "name": "Vad får vi efter en anbudsbedömning?", "acceptedAnswer": {"@type": "Answer", "text": "En sammanfattning av de obligatoriska kraven, en lista över underlag som saknas och vår rekommendation om att lämna anbud eller avstå. Se ett exempel"}}, {"@type": "Question", "name": "Skriver ni anbudet åt oss?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, om ni vill. Vi går igenom kraven, tar fram anbudet, kontrollerar att det uppfyller de formella kraven och sköter det administrativa. Vill ni hellre skriva själva hjälper vi er att planera och strukturera arbetet, eller granskar ert utkast."}}, {"@type": "Question", "name": "Kan ni hjälpa beställaren i samma upphandling?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Vi arbetar bara för en part i varje upphandling och stämmer av jäv innan vi tackar ja. Så hanterar vi jäv"}}, {"@type": "Question", "name": "Vad kostar det?", "acceptedAnswer": {"@type": "Answer", "text": "Ingenting, om ni inte vinner. Det gäller anbudsbedömningen, anbudet vi tar fram åt er och granskningen av ert eget utkast. Vinner ni får vi vårt arvode, och det kommer vi överens om innan vi börjar. Så fungerar det"}}]}</script>
+  <link rel="stylesheet" href="/analysval.css">
+  <script defer src="/besoksanalys.js"></script>
 </head><body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
   <header class="site-header" data-header>
@@ -265,8 +267,21 @@
     <div class="shell footer-inner">
       <a class="wordmark" href="/" aria-label="Aftal, startsida"><img src="/assets/aftal-logo-sm.png" width="258" height="96" alt="aftal." loading="lazy"></a>
       <p>Upphandling, anbud och juridik</p>
-      <nav aria-label="Genvägar"><a href="/om-oss">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy">Integritetspolicy</a></nav>
+      <nav aria-label="Genvägar"><a href="/om-oss">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy">Integritetspolicy</a><button type="button" aria-controls="analysval" aria-expanded="false" data-analysval hidden>Besöksanalys</button></nav>
     </div>
   </footer>
+  <aside id="analysval" tabindex="-1" aria-labelledby="analysrubrik" hidden>
+    <h2 id="analysrubrik">Besöksanalys hos Aftal</h2>
+    <p>Får vi använda din IP-adress för att uppskatta vilka företag som besöker oss och vilka tjänster de är intresserade av? Det är frivilligt.</p>
+    <details>
+      <summary>Så använder vi uppgifterna</summary>
+      <p>Med ditt samtycke använder Aftal Speja för att följa upp intresset från företag. Speja jämför IP-adressen med ett lokalt register över företagsnät. Delade nät kan ge osäkra träffar.</p>
+      <p>I den privata rapporten sparas antal sidvisningar per dag, sidkategori och möjligt företag i 30 dagar. Rapporterna innehåller inga IP-adresser, sökfrågor eller namn på besökare. Vi använder inga spårningskakor.</p>
+      <p>Ditt val sparas i den här webbläsaren i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Ett nej påverkar inte hur du kan använda sajten.</p>
+      <p><a href="/integritetspolicy#besoksanalys">Läs vår integritetspolicy</a></p>
+    </details>
+    <p data-lage role="status"></p>
+    <div class="analysknappar"><button data-no type="button">Nej tack</button><button data-yes type="button">Tillåt analys</button></div>
+  </aside>
 </body>
 </html>

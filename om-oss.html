@@ -29,6 +29,8 @@
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
   </script>
   <script src="/assets/site.js?v=6" defer></script>
+  <link rel="stylesheet" href="/analysval.css">
+  <script defer src="/besoksanalys.js"></script>
 </head><body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
   <header class="site-header" data-header>
@@ -194,8 +196,21 @@
     <div class="shell footer-inner">
       <a class="wordmark" href="/" aria-label="Aftal, startsida"><img src="/assets/aftal-logo-sm.png" width="258" height="96" alt="aftal." loading="lazy"></a>
       <p>Upphandling, anbud och juridik</p>
-      <nav aria-label="Genvägar"><a href="/om-oss" aria-current="page">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy">Integritetspolicy</a></nav>
+      <nav aria-label="Genvägar"><a href="/om-oss" aria-current="page">Om oss</a><a href="/kravexempel">Kravexempel</a><a href="/kontakt">Kontakt</a><a href="/integritetspolicy">Integritetspolicy</a><button type="button" aria-controls="analysval" aria-expanded="false" data-analysval hidden>Besöksanalys</button></nav>
     </div>
   </footer>
+  <aside id="analysval" tabindex="-1" aria-labelledby="analysrubrik" hidden>
+    <h2 id="analysrubrik">Besöksanalys hos Aftal</h2>
+    <p>Får vi använda din IP-adress för att uppskatta vilka företag som besöker oss och vilka tjänster de är intresserade av? Det är frivilligt.</p>
+    <details>
+      <summary>Så använder vi uppgifterna</summary>
+      <p>Med ditt samtycke använder Aftal Speja för att följa upp intresset från företag. Speja jämför IP-adressen med ett lokalt register över företagsnät. Delade nät kan ge osäkra träffar.</p>
+      <p>I den privata rapporten sparas antal sidvisningar per dag, sidkategori och möjligt företag i 30 dagar. Rapporterna innehåller inga IP-adresser, sökfrågor eller namn på besökare. Vi använder inga spårningskakor.</p>
+      <p>Ditt val sparas i den här webbläsaren i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Ett nej påverkar inte hur du kan använda sajten.</p>
+      <p><a href="/integritetspolicy#besoksanalys">Läs vår integritetspolicy</a></p>
+    </details>
+    <p data-lage role="status"></p>
+    <div class="analysknappar"><button data-no type="button">Nej tack</button><button data-yes type="button">Tillåt analys</button></div>
+  </aside>
 </body>
 </html>
