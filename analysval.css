@@ -16,3 +16,6 @@
 @media(max-width:520px) { #analysval { font-size:.875rem; } .site-footer .footer-inner nav { justify-content:center; gap:12px 18px } }
 .site-footer [data-analysval][hidden] { display:none }
 @media (max-width:1120px) { .site-footer .footer-inner { flex-wrap:wrap } .site-footer .footer-inner nav { row-gap:10px } }
+#analysval .analys-extra { display:flex; align-items:flex-start; gap:10px; padding:12px; margin:14px 0 2px; border:1px solid var(--line); border-radius:8px; color:var(--navy); font-size:.94em; line-height:1.45; cursor:pointer }
+#analysval .analys-extra input { flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--navy); cursor:pointer }
+#analysval .analys-extra:has(:disabled) { opacity:.65; cursor:default }
