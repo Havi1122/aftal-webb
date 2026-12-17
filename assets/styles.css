@@ -992,6 +992,11 @@ main:focus { outline: none; }
 .inner-page .section .form-status { margin: 0; color: var(--ink); font-weight: 600; }
 .inner-page .section .form-status.is-error { color: #b42318; }
 .inner-page .section .form-status:empty { display: none; }
+/* Regeln för brödtext i .inner-page .section väger tyngre än raderna ovan och gjorde
+   felmeddelandena grå. Här sätts färgerna en gång till, med samma tyngd och senare i filen. */
+.inner-page .section .contact-form p.field-error,
+.inner-page .section .contact-form p.form-status.is-error { color: #b42318; }
+.inner-page .section .contact-form p.form-status:not(.is-error) { color: var(--ink); }
 
 .form-success {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);

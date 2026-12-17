@@ -1,6 +1,11 @@
 /* Kontaktformuläret på /kontakt.
    Skickas till kontakt@aftal.se via FormSubmit (formsubmit.co). Utan JavaScript
-   postas formuläret direkt dit och besökaren skickas tillbaka hit efteråt. */
+   postas formuläret direkt dit och besökaren skickas tillbaka hit efteråt.
+
+   Besökaren ska aldrig bli stående med en knapp som bara väntar. Dröjer kvittot
+   från formulärtjänsten visas ett besked om att meddelandet är på väg. Kommer
+   kvittot senare byts beskedet mot tackrutan, och blir det fel kommer formuläret
+   tillbaka med texten kvar. */
 (function () {
   'use strict';
 
@@ -8,19 +13,37 @@
   if (!form) return;
 
   var success = document.querySelector('[data-success]');
+  var pending = document.querySelector('[data-pending]');
   var statusEl = form.querySelector('[data-status]');
   var submitBtn = form.querySelector('[data-submit]');
   var topic = form.querySelector('[data-topic]');
   var endpoint = form.getAttribute('data-endpoint');
   var submitLabel = submitBtn ? submitBtn.textContent : '';
   var fallbackMail = 'kontakt@aftal.se';
+  var SLOW_MS = 8000; // så länge väntar vi på kvittot innan beskedet visas
+  var busy = false;
 
   function showSuccess(focus) {
     form.hidden = true;
+    if (pending) pending.hidden = true;
     if (success) {
       success.hidden = false;
       if (focus) success.focus();
     }
+  }
+
+  // Meddelandet har gått iväg, men kvittot har inte kommit än.
+  function showPending() {
+    if (!pending) return false;
+    form.hidden = true;
+    pending.hidden = false;
+    pending.focus();
+    return true;
+  }
+
+  function showForm() {
+    if (pending) pending.hidden = true;
+    form.hidden = false;
   }
 
   // Tillbaka från FormSubmit utan JavaScript-läget, eller efter omladdning.
@@ -124,15 +147,17 @@
     statusEl.classList.toggle('is-error', !!isError);
   }
 
-  function setBusy(busy) {
+  function setBusy(on) {
+    busy = on;
     if (!submitBtn) return;
-    submitBtn.disabled = busy;
-    submitBtn.textContent = busy ? 'Skickar …' : submitLabel;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'Skickar …' : submitLabel;
   }
 
   form.addEventListener('submit', function (event) {
     if (!window.fetch || !window.FormData || !endpoint) return; // låt webbläsaren posta som vanligt
     event.preventDefault();
+    if (busy) return; // ett meddelande är redan på väg
     setStatus('');
 
     var firstInvalid = validateAll();
@@ -155,29 +180,53 @@
     });
     payload._subject = 'Ny förfrågan via aftal.se: ' + (payload.Roll || '') + ', ' + (payload.Organisation || '');
 
+    var settled = false; // kvitto eller fel har kommit
+    var waited = false;  // beskedet om att kvittot dröjer har visats
+
     setBusy(true);
+    var slowTimer = setTimeout(function () {
+      if (settled) return;
+      waited = showPending();
+    }, SLOW_MS);
+
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      keepalive: true // anropet får gå klart även om besökaren lämnar sidan
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
           if (!res.ok || String(body.success) !== 'true') {
             if (window.console) console.warn('Kontaktformulär: FormSubmit svarade', res.status, body);
-            throw new Error(body.message || 'Fel vid sändning');
+            var refused = new Error(body.message || 'Fel vid sändning');
+            refused.logged = true;
+            throw refused;
           }
           return body;
         });
       })
       .then(function () {
+        settled = true;
+        clearTimeout(slowTimer);
+        setBusy(false);
         form.reset();
         filterTopics('');
         showSuccess(true);
-      })
-      .catch(function () {
-        setStatus('Det gick inte att skicka just nu. Försök igen om en stund eller mejla oss på ' + fallbackMail + '.', true);
-      })
-      .then(function () { setBusy(false); });
+      }, function (err) {
+        settled = true;
+        clearTimeout(slowTimer);
+        setBusy(false);
+        if (window.console && !(err && err.logged)) console.warn('Kontaktformulär: anropet till FormSubmit misslyckades', err);
+        if (waited) {
+          // Vi har redan sagt att meddelandet är på väg. Nu vet vi inte om det kom fram:
+          // visa formuläret igen med texten kvar, så att besökaren kan skicka om eller mejla.
+          showForm();
+          setStatus('Vi fick ingen bekräftelse på att meddelandet kom fram. Skicka gärna igen, eller mejla oss på ' + fallbackMail + '.', true);
+          if (submitBtn) submitBtn.focus();
+        } else {
+          setStatus('Det gick inte att skicka just nu. Försök igen om en stund eller mejla oss på ' + fallbackMail + '.', true);
+        }
+      });
   });
 })();
