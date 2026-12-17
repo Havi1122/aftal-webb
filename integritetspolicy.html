@@ -30,7 +30,7 @@
   </script>
   <script src="/assets/site.js?v=6" defer></script>
   <link rel="stylesheet" href="/analysval.css?v=2">
-  <script defer src="/besoksanalys.js?v=2"></script>
+  <script defer src="/besoksanalys.js?v=3"></script>
 </head><body class="inner-page">
   <a class="skip-link" href="#main">Till innehållet</a>
   <header class="site-header" data-header>
@@ -76,7 +76,7 @@
             <li><strong>Zoho</strong> levererar vår e-post. Den lagras i Zohos datacenter inom EU.</li>
             <li><strong>FormSubmit</strong> förmedlar kontaktformuläret till vår e-post.</li>
             <li><strong>GitHub</strong> är webbhotell för aftal.se och loggar besökares IP-adresser för att skydda tjänsten.</li>
-            <li><strong>OpenAI Sites och Cloudflare</strong> hanterar IP-adress och sidkategori för Aftals analysverktyg om du tillåter besöksanalys.</li>
+            <li><strong>OpenAI Sites och Cloudflare</strong> hanterar IP-adress och besöksuppgifter för analysverktyget Spejo om du tillåter besöksanalys.</li>
             <li><strong>ipapi.is</strong> kan ta emot din IP-adress för ett extra uppslag i Tyskland om du också godkänner det tillvalet.</li>
           </ul>
 
@@ -88,17 +88,18 @@
 
           <h2 id="besoksanalys">Besöksanalys och ditt val</h2>
           <p>Om du väljer Tillåt analys använder vi vårt analysverktyg för att se vilka tjänster som väcker intresse och vilka företag som kan besöka oss. Behandlingen bygger på ditt samtycke. Du kan använda hela webbplatsen utan analys.</p>
-          <p>Vårt analysverktyg jämför IP-adressen med lokala uppgifter om företagsnät. Delade nät kan ge en missvisande bild. Verktyget får sidans kategori, aldrig det du skriver i kontaktformuläret.</p>
+          <p>Spejo jämför IP-adressen med lokala uppgifter om företagsnät. Flera företag kan dela ett nät, så en träff kan vara fel. Vår privata besökshistorik visar tidpunkt, vilken publik sida du öppnar, hur länge den syns i fliken och ett möjligt företag. Vi mäter högst en timme per sidvisning. När källan är känd visas en beteckning som Google eller LinkedIn. Vi sparar aldrig den hänvisande webbadressen, sökord eller uppgifter ur kontaktformuläret i analysen.</p>
+          <p>En slumpkod i flikens tillfälliga lagring kopplar samman sidorna i ett besök på aftal.se. Koden slutar användas efter 30 minuter utan sidbyte eller efter högst två timmar. Varje sidvisning får också en egen slumpkod för tidsmätning. Vi använder inga spårningskakor och försöker inte fastställa vem du är.</p>
           <p>Du kan dessutom kryssa i rutan för ett extra uppslag. Bara om du godkänner tillvalet och den lokala sökningen saknar en träff kan vi skicka IP-adressen till ipapi.is för att hitta ett möjligt företag. Uppslaget sker i Tyskland. Enligt <a class="text-link" href="https://ipapi.is/dpa.html" rel="noreferrer">ipapi.is biträdesavtal</a> sparar tjänsten inte IP-adressen efter uppslaget.</p>
           <p>För att undvika upprepade uppslag kan vi tillfälligt spara resultatet med en kod som beräknas från IP-adressen och är unik för aftal.se och dygnet. Koden är pseudonymiserad. Resultatet kan återanvändas fram till midnatt UTC, utan företagsträff i högst sex timmar. Utgångna poster rensas vid nästa dagliga körning.</p>
-          <p>I Aftals privata rapport lagras sammanräknade sidvisningar per dag, kategori och möjligt företag i 30 dagar. Vi sparar inga IP-adresser i rapporten och använder inga spårningskakor. Behandling hos driftleverantörer kan ske utanför EU och EES.</p>
-          <p>Vi sparar ditt val i webbläsarens lokala lagring i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Avmarkera rutan och välj Tillåt analys för att stoppa extra uppslag eller välj Nej tack för att stoppa all framtida mätning. Redan sammanräknad statistik ligger kvar under den angivna tiden.</p>
+          <p>Utöver besökshistoriken har vi en separat summering per dag, sidkategori och möjligt företag. Resultat från det frivilliga extra uppslaget används bara i den summeringen. Båda rapporterna är privata och visar upp till 30 dagar. Äldre uppgifter rensas vid nästa dagliga körning. Vi sparar inga IP-adresser i rapporterna. Behandling hos driftleverantörer kan ske utanför EU och EES.</p>
+          <p>Vi sparar ditt val i webbläsarens lokala lagring i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Avmarkera rutan och välj Spara val för att stoppa extra uppslag. Välj Återkalla för att stoppa mätningen och ta bort besökskoden. Uppgifter som samlats in före återkallelsen ligger kvar under den angivna tiden.</p>
 
           <h2>Dina rättigheter</h2>
           <p>Du har rätt att få veta vilka uppgifter vi har om dig, få felaktiga uppgifter rättade, få uppgifter raderade, begära att behandlingen begränsas och invända mot den. Mejla <a class="text-link" href="mailto:kontakt@aftal.se">kontakt@aftal.se</a> så hjälper vi dig.</p>
           <p>Är du missnöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten, <a class="text-link" href="https://www.imy.se/" rel="noopener">imy.se</a>.</p>
 
-          <p class="legal-updated">Senast uppdaterad 16 december 2026.</p>
+          <p class="legal-updated">Senast uppdaterad 17 december 2026.</p>
         </div>
       </div>
     </section>
@@ -133,13 +134,13 @@
   </footer>
   <aside id="analysval" tabindex="-1" aria-labelledby="analysrubrik" hidden>
     <h2 id="analysrubrik">Besöksanalys hos Aftal</h2>
-    <p>Får vi jämföra din IP-adress med ett lokalt register över företagsnät för att se vilka företag som kan vara intresserade av våra tjänster?</p>
-    <label class="analys-extra"><input type="checkbox" data-extra autocomplete="off"><span>Jag godkänner också att min IP-adress skickas till ipapi.is i Tyskland för ett extra uppslag om vi saknar en lokal företagsträff.</span></label>
+    <p>Får vi använda din IP-adress för att uppskatta vilket företag som besöker oss? En tillfällig kod i fliken visar vilka sidor du öppnar och hur länge de syns.</p>
+    <label class="analys-extra"><input type="checkbox" data-extra autocomplete="off"><span>Jag godkänner även ett extra uppslag av min IP-adress hos ipapi.is i Tyskland om vi saknar en lokal träff.</span></label>
     <details>
       <summary>Så använder vi uppgifterna</summary>
-      <p>Med ditt samtycke använder vi vårt analysverktyg för att följa upp intresset från företag. Delade nät kan ge osäkra träffar. Det extra uppslaget är frivilligt och kräver att du kryssar i rutan och tillåter analys.</p>
-      <p>I den privata rapporten sparas antal sidvisningar per dag, sidkategori och möjligt företag i 30 dagar. Rapporterna innehåller inga IP-adresser, sökfrågor eller namn på besökare. Vi använder inga spårningskakor.</p>
-      <p>Ditt val sparas i den här webbläsaren i 90 dagar. Du kan när som helst ändra det under Besöksanalys i sidfoten. Ett nej påverkar inte hur du kan använda sajten.</p>
+      <p>Vi använder Spejo för att se vilka tjänster som väcker intresse. Efter ditt ja sparar vi sidföljd, tid, trafikkälla och eventuellt företag i våra privata rapporter i upp till 30 dagar. Företagsträffen kan vara osäker.</p>
+      <p>Koden i flikens tillfälliga lagring gäller i högst två timmar eller 30 minuter utan sidbyte. Vi sparar inga IP-adresser, sökord eller formulärsvar i rapporterna. Det extra uppslaget är frivilligt.</p>
+      <p>Vi sparar ditt val i webbläsaren i 90 dagar. Du kan ändra det under Besöksanalys i sidfoten. Hela webbplatsen fungerar även om du tackar nej.</p>
       <p><a href="/integritetspolicy#besoksanalys">Läs vår integritetspolicy</a></p>
     </details>
     <p data-lage role="status"></p>
